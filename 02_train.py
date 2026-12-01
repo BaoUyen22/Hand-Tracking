@@ -62,22 +62,44 @@ def load_dataset(data_dir: Path):
     return (X_train, y_train), (X_val, y_val), (X_test, y_test), classes, metadata
 
 
-def augment_train(X: np.ndarray, y: np.ndarray, copies: int = 3, seed: int = 42):
-    """Tăng cường dữ liệu chỉ trên tập Train: xoay nhẹ +-12 độ, co giãn và nhiễu nhỏ."""
+def mirror_x_features(X: np.ndarray) -> np.ndarray:  # [MỚI] Hàm lật gương trục X (x -> -x) trên vector 63D để mô phỏng tay còn lại (trái <-> phải)
+    """Lật gương ngang (x -> -x) trên vector đặc trưng 63D, giữ nguyên y và z."""
+    if X.ndim != 2 or X.shape[1] != 63:  # [MỚI] Kiểm tra đúng hợp đồng đầu vào 63 chiều trước khi reshape
+        raise ValueError(f"mirror_x_features yêu cầu shape (*, 63), nhận {X.shape}")
+    pts = X.reshape(-1, 21, 3).copy()  # [MỚI] Đổi sang (N, 21, 3) và copy để không sửa trực tiếp dữ liệu gốc
+    pts[:, :, 0] *= -1.0  # [MỚI] Đảo dấu tọa độ x (tương đương toán học với lật ngang ảnh gốc trước MediaPipe)
+    pts[:, 0, :] = 0.0  # [MỚI] Giữ cổ tay (landmark 0) cố định tại gốc tọa độ (0, 0, 0)
+    return pts.reshape(-1, 63).astype(np.float32)  # [MỚI] Trả về lại vector (N, 63) kiểu float32
+
+
+def augment_train(
+    X: np.ndarray,
+    y: np.ndarray,
+    copies: int = 3,
+    seed: int = 42,
+    mirror_x: bool = True,  # [MỚI] Bật mặc định lật gương trục X để mô hình học cân bằng cả tay trái và tay phải
+):
+    """Tăng cường dữ liệu chỉ trên tập Train: lật gương trục X (nếu bật), xoay nhẹ +-12 độ, co giãn và nhiễu nhỏ."""
+    if mirror_x:  # [MỚI] Ghép 50% bản gốc + 50% bản lật gương ngay trên tập Train (P1-P6), không ảnh hưởng Val/Test
+        X_base = np.concatenate([X, mirror_x_features(X)], axis=0)  # [MỚI] Tạo tập cơ sở đối xứng cả hai chiều tay
+        y_base = np.concatenate([y, y], axis=0)  # [MỚI] Giữ nguyên nhãn vì ký hiệu ASL đối xứng gương giữa tay trái và tay phải
+    else:  # [MỚI] Nhánh dự phòng khi tắt --no-mirror-x để chạy đối chứng (ablation) với bản cũ
+        X_base, y_base = X, y
+
     if copies <= 0:
-        return X, y
+        return X_base, y_base
 
     rng = np.random.default_rng(seed)
-    X_list, y_list = [X], [y]
-    pts = X.reshape(-1, 21, 3)
+    X_list, y_list = [X_base], [y_base]
+    pts = X_base.reshape(-1, 21, 3)
 
     for _ in range(copies):
-        angles = np.radians(rng.uniform(-12.0, 12.0, size=(len(X), 1))).astype(np.float32)
+        angles = np.radians(rng.uniform(-12.0, 12.0, size=(len(X_base), 1))).astype(np.float32)  # [MỚI] Dùng len(X_base) để xoay đều cả bản gốc lẫn bản lật gương
         c, s = np.cos(angles), np.sin(angles)
         x_rot = pts[:, :, 0] * c - pts[:, :, 1] * s
         y_rot = pts[:, :, 0] * s + pts[:, :, 1] * c
 
-        scale = rng.uniform(0.93, 1.07, size=(len(X), 1)).astype(np.float32)
+        scale = rng.uniform(0.93, 1.07, size=(len(X_base), 1)).astype(np.float32)  # [MỚI] Dùng len(X_base) để co giãn đều cả hai chiều tay
         x_new = x_rot * scale + rng.normal(0.0, 0.015, size=x_rot.shape).astype(np.float32)
         y_new = y_rot * scale + rng.normal(0.0, 0.015, size=y_rot.shape).astype(np.float32)
         z_new = pts[:, :, 2] * scale + rng.normal(0.0, 0.03, size=x_rot.shape).astype(np.float32)
@@ -85,7 +107,7 @@ def augment_train(X: np.ndarray, y: np.ndarray, copies: int = 3, seed: int = 42)
         aug = np.stack([x_new, y_new, z_new], axis=-1)
         aug[:, 0, :] = 0.0  # Giữ điểm cổ tay (landmark 0) cố định tại gốc tọa độ
         X_list.append(aug.reshape(-1, 63).astype(np.float32))
-        y_list.append(y)
+        y_list.append(y_base)  # [MỚI] Khớp nhãn với X_base (gồm cả bản gốc và bản lật gương)
 
     return np.concatenate(X_list, axis=0), np.concatenate(y_list, axis=0)
 
@@ -242,6 +264,13 @@ def parse_args():
     parser.add_argument("--aug-copies", type=int, default=3)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--opset", type=int, default=13)
+    parser.add_argument(  # [MỚI] Tùy chọn tắt lật gương trục X khi muốn chạy đối chứng (ablation) với bản 1 tay cũ
+        "--no-mirror-x",
+        dest="mirror_x",
+        action="store_false",
+        default=True,
+        help="Tắt tăng cường lật gương trục X (mặc định bật để hỗ trợ cả tay trái và tay phải).",
+    )
     return parser.parse_args()
 
 
@@ -255,8 +284,22 @@ def main():
 
     print(f"Dữ liệu: Train={X_train.shape}, Val={X_val.shape}, Test={X_test.shape}, Nhãn={num_classes}")
 
-    X_train_aug, y_train_aug = augment_train(X_train, y_train, copies=args.aug_copies, seed=args.seed)
-    print(f"Sau tăng cường dữ liệu: Train={X_train_aug.shape}")
+    X_train_aug, y_train_aug = augment_train(
+        X_train, y_train, copies=args.aug_copies, seed=args.seed, mirror_x=args.mirror_x  # [MỚI] Truyền cờ lật gương vào bước tăng cường Train
+    )
+    print(f"Sau tăng cường dữ liệu (mirror_x={args.mirror_x}): Train={X_train_aug.shape}")  # [MỚI] Hiển thị rõ trạng thái mirror_x khi chạy
+
+    # [MỚI] Tạo bản lật gương của Val/Test trong bộ nhớ (không sửa file data/processed) để đo chất lượng tay còn lại
+    X_val_mirrored = mirror_x_features(X_val)  # [MỚI] Tập Validation lật gương (P7-P8)
+    X_test_mirrored = mirror_x_features(X_test)  # [MỚI] Tập Test lật gương (P9-P10)
+
+    if args.mirror_x:  # [MỚI] Khi train cả 2 tay, dùng Val đối xứng (gốc + lật gương) để EarlyStopping tối ưu đều cả hai tay
+        val_fit_data = (
+            np.concatenate([X_val, X_val_mirrored], axis=0),
+            np.concatenate([y_val, y_val], axis=0),
+        )
+    else:  # [MỚI] Nếu tắt mirror_x thì theo dõi Val gốc như phiên bản cũ
+        val_fit_data = (X_val, y_val)
 
     model = build_mlp_static(input_dim=input_dim, num_classes=num_classes)
     cbs = [
@@ -267,7 +310,7 @@ def main():
     history = model.fit(
         X_train_aug,
         y_train_aug,
-        validation_data=(X_val, y_val),
+        validation_data=val_fit_data,  # [MỚI] Dùng val_fit_data (đối xứng 2 tay khi mirror_x=True)
         epochs=args.epochs,
         batch_size=args.batch_size,
         callbacks=cbs,
@@ -275,25 +318,44 @@ def main():
 
     val_probs = model.predict(X_val, verbose=0)
     test_probs = model.predict(X_test, verbose=0)
+    val_mirrored_probs = model.predict(X_val_mirrored, verbose=0)  # [MỚI] Suy luận trên Val lật gương (tay còn lại)
+    test_mirrored_probs = model.predict(X_test_mirrored, verbose=0)  # [MỚI] Suy luận trên Test lật gương (tay còn lại)
+
     val_eval = evaluate_predictions(val_probs, y_val, classes)
     test_eval = evaluate_predictions(test_probs, y_test, classes)
+    val_mirrored_eval = evaluate_predictions(val_mirrored_probs, y_val, classes)  # [MỚI] Đánh giá 3 chế độ trên Val lật gương
+    test_mirrored_eval = evaluate_predictions(test_mirrored_probs, y_test, classes)  # [MỚI] Đánh giá 3 chế độ trên Test lật gương
 
     print("\n=== KẾT QUẢ ĐÁNH GIÁ ===")
     print(
-        f"Validation | 34 nhãn: {val_eval['all_34_accuracy']*100:.2f}% "
+        f"Validation (gốc)       | 34 nhãn: {val_eval['all_34_accuracy']*100:.2f}% "
         f"| Số (0-9): {val_eval['digit_mode_accuracy']*100:.2f}% "
         f"| Chữ (A-Y): {val_eval['letter_mode_accuracy']*100:.2f}%"
     )
+    print(  # [MỚI] In kết quả Val lật gương để kiểm chứng khả năng nhận tay còn lại
+        f"Validation (lật gương) | 34 nhãn: {val_mirrored_eval['all_34_accuracy']*100:.2f}% "
+        f"| Số (0-9): {val_mirrored_eval['digit_mode_accuracy']*100:.2f}% "
+        f"| Chữ (A-Y): {val_mirrored_eval['letter_mode_accuracy']*100:.2f}%"
+    )
     print(
-        f"Test       | 34 nhãn: {test_eval['all_34_accuracy']*100:.2f}% "
+        f"Test       (gốc)       | 34 nhãn: {test_eval['all_34_accuracy']*100:.2f}% "
         f"| Số (0-9): {test_eval['digit_mode_accuracy']*100:.2f}% "
         f"| Chữ (A-Y): {test_eval['letter_mode_accuracy']*100:.2f}%"
+    )
+    print(  # [MỚI] In kết quả Test lật gương để so sánh trực tiếp trước/sau (cũ 7.26%)
+        f"Test       (lật gương) | 34 nhãn: {test_mirrored_eval['all_34_accuracy']*100:.2f}% "
+        f"| Số (0-9): {test_mirrored_eval['digit_mode_accuracy']*100:.2f}% "
+        f"| Chữ (A-Y): {test_mirrored_eval['letter_mode_accuracy']*100:.2f}%"
     )
 
     onnx_path = args.models_dir / "static_gesture_mlp.onnx"
     export_to_onnx(model, input_dim=input_dim, output_path=onnx_path, opset=args.opset)
     max_diff = verify_onnx(onnx_path, X_test, test_probs)
-    print(f"\nĐã xuất ONNX: {onnx_path} (độ lệch tối đa so với Keras: {max_diff:.2e})")
+    max_diff_mirrored = verify_onnx(onnx_path, X_test_mirrored, test_mirrored_probs)  # [MỚI] Kiểm tra độ khớp Keras vs ONNX trên cả chiều lật gương
+    print(
+        f"\nĐã xuất ONNX: {onnx_path} "
+        f"(độ lệch tối đa so với Keras — gốc: {max_diff:.2e} | lật gương: {max_diff_mirrored:.2e})"  # [MỚI] Log thêm độ lệch ONNX trên bản lật gương
+    )
 
     # Lưu metadata mô hình để 03_app.py kiểm tra hợp đồng
     model_meta = {
@@ -303,6 +365,8 @@ def main():
         "input_dim": input_dim,
         "num_classes": num_classes,
         "feature_version": data_meta.get("feature_version", "hand63_aspect_wrist09_v1"),
+        "mirror_x_trained": args.mirror_x,  # [MỚI] Đánh dấu mô hình có được huấn luyện tăng cường lật gương trục X hay không
+        "supported_hands": "both" if args.mirror_x else "single_dataset_orientation",  # [MỚI] Ghi rõ mô hình hỗ trợ cả hai tay hay chỉ một chiều
         "classes": classes,
         "modes": {
             "all": {"start": 0, "end": num_classes},
@@ -320,13 +384,22 @@ def main():
     args.results_dir.mkdir(parents=True, exist_ok=True)
     cm_test = test_eval.pop("confusion_matrix_all_34")
     val_eval.pop("confusion_matrix_all_34")
+    val_mirrored_eval.pop("confusion_matrix_all_34")  # [MỚI] Bỏ ma trận numpy trước khi xuất JSON cho bản lật gương
+    test_mirrored_eval.pop("confusion_matrix_all_34")  # [MỚI] Bỏ ma trận numpy trước khi xuất JSON cho bản lật gương
     summary = {
         "seed": args.seed,
         "epochs_trained": len(history.history["loss"]),
         "aug_copies": args.aug_copies,
+        "mirror_x": args.mirror_x,  # [MỚI] Lưu cấu hình lật gương để truy vết thực nghiệm
         "onnx_max_abs_diff": max_diff,
+        "onnx_max_abs_diff_mirrored": max_diff_mirrored,  # [MỚI] Lưu sai lệch ONNX vs Keras ở chiều lật gương
         "validation": val_eval,
+        "validation_mirrored": val_mirrored_eval,  # [MỚI] Chỉ số Validation trên chiều tay đối xứng
         "test": test_eval,
+        "test_mirrored": test_mirrored_eval,  # [MỚI] Chỉ số Test trên chiều tay đối xứng
+        "test_both_hands_avg_accuracy": float(  # [MỚI] Độ chính xác trung bình giữa hai chiều tay trên tập Test
+            0.5 * (test_eval["all_34_accuracy"] + test_mirrored_eval["all_34_accuracy"])
+        ),
     }
     (args.results_dir / "evaluation_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
