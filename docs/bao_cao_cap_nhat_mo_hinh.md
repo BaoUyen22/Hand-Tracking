@@ -8,7 +8,7 @@
 | **Hợp đồng đặc trưng** | 63 chiều (`hand63_aspect_wrist09_v1`), 1 bàn tay, `float32` — **giữ nguyên 100%** |
 | **Tập dữ liệu chia theo người** | Train: `P1–P6` (`19.953`) \| Validation: `P7–P8` (`6.735`) \| Test: `P9–P10` (`6.651`) |
 | **Lộ trình phiên bản mô hình** | `v2` (1 tay, 196D) → `v3` (2 tay `mirror_x`, 196D) → `v4` (+ OOD Gate & Outlier Exposure) → `v5` (227D + nhánh tắt tách `R/U` + tăng cường động học + Distance-Filtered OE + trọng số lớp khó) |
-| **Trạng thái kiểm chứng gần nhất** | `v3` đã đo ONNX 2 tay PASS (`90.61%`, CPU median `0.0506 ms`); mã nguồn `v5` (`src/model.py`, `02_train.py`) đã qua kiểm thử parity 227D, nhánh tắt `R/U` & OOD cục bộ, sẵn sàng train lại trên Google Colab |
+| **Trạng thái kiểm chứng gần nhất** | **`v5` PASS trên CPU** (`static_mlp_v5_handgeom227_both_hands_ood`, SHA-256 `2b5ba25c...4d4dc`, `716.923` bytes): Test 2 tay TB `90.86%`, Chế độ Chữ `96.39% / 97.59%`, OOD từ chối `99.55%` (lọt `'0'` = `0.0%`), CPU median `0.1411 ms` |
 | **Ngày cập nhật báo cáo** | 05/12/2026 (chuyển từ `bao_cao_cap_nhat_mo_hinh.docx` sang Markdown và bổ sung toàn bộ thay đổi `[MỚI]`, `[nhận diện]`, `[cải thiện]`) |
 
 ---
@@ -54,24 +54,26 @@ Còn thước đo tỷ lệ $s = \|L_{9,xy} - L_{0,xy}\|_2$ hoàn toàn bất bi
 
 ---
 
-## 3. Kết quả thực nghiệm — So sánh trước và sau nâng cấp 2 tay (`v2` vs `v3`)
+## 3. Kết quả thực nghiệm — So sánh tiến hóa mô hình (`RF → v2 → v3 → v5`)
 
 Toàn bộ số liệu dưới đây được đo trực tiếp bằng ONNX Runtime trên CPU trên cùng bộ chia cố định theo Participant (Validation: `P7–P8` gồm `6.735` mẫu; Test: `P9–P10` gồm `6.651` mẫu trích xuất / `6.680` ảnh gốc):
 
-| Chỉ số đánh giá | Random Forest (baseline) | MLP `v2` cũ (1 tay) | MLP `v3` mới (2 tay `mirror_x`) |
-| --- | --- | --- | --- |
-| Validation gốc (34 nhãn / Macro-F1) | 69.92% / 67.19% | 86.82% / 86.13% | **89.93% / 88.83% (+3.11%)** |
-| Validation lật gương (tay còn lại) | Không hỗ trợ | 5.26% / 3.79% | **87.65% / 86.63% (+82.39%)** |
-| Test gốc (34 nhãn / Macro-F1) | 80.21% / 78.24% | 92.54% / 92.05% | **91.20% / 90.18%** |
-| Test gốc — Chế độ Số (`0–9`) | — | 99.75% | **99.49%** |
-| Test gốc — Chế độ Chữ (`A–Y`) | — | 95.60% | **94.49%** |
-| Test lật gương (34 nhãn / Macro-F1) | Không hỗ trợ | 7.26% / 7.58% | **90.02% / 89.23% (+82.76%)** |
-| Test lật gương — Chế độ Số / Chữ | — | 6.96% / 14.67% | **99.14% / 95.41%** |
-| Test trung bình cả 2 tay (34 nhãn) | — | 49.90% | **90.61% (+40.71%)** |
-| Tỷ lệ tay ngược bị đoán nhầm thành `'0'` | — | 52.4% (vượt 0.75: 44.0%) | **2.9% (đúng tỷ lệ thật 1/34)** |
-| Độ trễ suy luận CPU (1 khung hình) | 0.023 ms (batch) | median 0.0696 ms | **median 0.0506 ms (p95: 0.1236 ms)** |
+| Chỉ số đánh giá | Random Forest (baseline) | MLP `v2` (1 tay, 196D) | MLP `v3` (2 tay, 196D) | MLP `v5` (2 tay, 227D + OOD) |
+| --- | --- | --- | --- | --- |
+| Validation gốc (34 nhãn / Macro-F1) | 69.92% / 67.19% | 86.82% / 86.13% | 89.93% / 88.83% | **90.62% / 89.53%** |
+| Validation lật gương (tay còn lại) | Không hỗ trợ | 5.26% / 3.79% | 87.65% / 86.63% | **90.32% / 89.84%** |
+| Test gốc (34 nhãn / Macro-F1) | 80.21% / 78.24% | 92.54% / 92.05% | 91.20% / 90.18% | **90.63% / 90.38%** |
+| Test gốc — Chế độ Số (`0–9`) | — | 99.75% | 99.49% | **94.21%** |
+| Test gốc — Chế độ Chữ (`A–Y`) | — | 95.60% | 94.49% | **96.39% (+1.90%)** |
+| Test lật gương (34 nhãn / Macro-F1) | Không hỗ trợ | 7.26% / 7.58% | 90.02% / 89.23% | **91.10% / 90.91%** |
+| Test lật gương — Chế độ Số / Chữ | — | 6.96% / 14.67% | 99.14% / 95.41% | **95.17% / 97.59% (+2.18%)** |
+| Test trung bình cả 2 tay (34 nhãn) | — | 49.90% | 90.61% | **90.86% (+40.96% so với v2)** |
+| Từ chối ký hiệu lạ OOD (`< 0.75`, TB 5 nhóm) | — | — | 24.4% (lọt `'0'` tới 25.7%) | **99.55% (lọt `'0'`: 0.0%)** |
+| Độ trễ suy luận CPU (1 khung hình) | 0.023 ms (batch) | median 0.0696 ms | median 0.0506 ms | **median 0.1411 ms (p95: 0.3111 ms)** |
 
-**Nhận xét kết quả `v3`:** Mô hình `v3` đã giải quyết triệt để bài toán 2 tay và sự lệch gương giữa Desktop (`03_app.py`) với Web (`api.py`): độ chính xác chiều tay đối xứng tăng từ `7.26%` lên `90.02%`, Validation gốc còn tăng `+3.11%`, trong khi Test gốc giữ vững ở `91.20%` (Số đạt `99.49%`, Chữ đạt `94.49%–95.41%`). Lỗi đổi tay bị đoán thành số `'0'` giảm từ `52.4%` xuống còn `2.9%`.
+**Nhận xét tổng quan:**
+- Ở `v3`, bài toán 2 tay và lệch gương giữa Desktop (`03_app.py`) với Web (`api.py`) đã được giải quyết triệt để (Test lật gương tăng từ `7.26%` lên `90.02%`, lỗi đổi tay nhảy nhầm `'0'` giảm từ `52.4%` xuống `2.9%`).
+- Ở `v5`, mô hình không chỉ nâng tỷ lệ từ chối ký hiệu lạ lên **`99.55%`** với **`0.0%` lọt số `'0'`** mà còn đẩy độ chính xác **Chế độ Chữ (`A–Y`)** lên **`96.39%` (gốc) / `97.59%` (lật gương)** và **Test trung bình 2 tay** đạt **`90.86%`** (chi tiết ở Mục 6).
 
 ---
 
@@ -173,32 +175,64 @@ Toàn bộ giải pháp được thiết kế để **hạn chế sửa code t�
    - Truyền `sample_weight` vào `base_model.fit()`: tăng trọng số cho `U` (`2.2`), `H, K` (`1.8`), `R` (`1.7`), `G` (`1.6`), `M` (`1.5`), `P, X` (`1.4`), đồng thời giảm nhẹ trọng số mẫu OOD về `0.6`.
    - Tự động in và lưu bảng chẩn đoán chi tiết (`accuracy`, `mean_conf`, `pass_rate >= 0.75`) cho nhóm trọng tâm `G, H, K, U, R, 0` trên cả Test gốc và Test lật gương sau khi train.
 
-### 6.3. Kết quả kiểm thử cục bộ của bản `v5` trên `data/processed/`
+### 6.3. Kết quả kiểm chứng thực tế mô hình `v5` ONNX trên CPU (`716.923` bytes)
 
-| Hạng mục kiểm thử | Kết quả đo thực tế | Trạng thái |
-| --- | --- | --- |
-| Biên dịch cú pháp (`py_compile`) cho `src/model.py`, `02_train.py` | Không có lỗi cú pháp | PASS |
-| Khớp toán học 227D (`HandGeometryLayer` vs `compute_hand_geometry_np`) | Độ lệch tối đa `0.00e+00` trên 1.000 mẫu (gốc + lật gương) | PASS |
-| Bất biến tay trái/phải của 7 đặc trưng tinh (`FingerRelationSliceLayer`) | Độ lệch tối đa `0.00e+00` giữa bản gốc và lật gương | PASS |
-| Tách biệt `Aug U` vs `Aug R` sau tăng cường động học | `U`: `sg_tip=[p10=+0.092, med=+0.160], sg_slope=-0.026, cross=+0.079` \| `R`: `sg_tip=[p10=-0.166, p90=+0.045], sg_slope=-0.199, cross=+0.322` | PASS |
-| Stress-test chữ `U` ngoài webcam (khép sát 25%/45%/65%, nghiêng `x*0.80`, nắm áp út/út cao, ngón cái cao) | **100.0%** trên toàn bộ 6 kịch bản (`pU = 1.000`, `w_id = 0.9999–1.0000`), đồng thời `Val R = 99.0%` | PASS |
-| Phân bố góc `G, H` sau tăng cường động học (`159.624` mẫu Train) | `G`: `-92.2°` / `+91.8°`; `H`: `-93.7°` / `+93.9°` | PASS |
-| Học prototype `227D` & hiệu chuẩn ngưỡng (`fit_ood_prototypes_and_threshold`) | `272` cụm `(272, 227)`, `d_safe = 3.500` (Train), `tau = 5.729` (Val) | PASS |
-| Kiểm thử cổng OOD `w_id` trên tư thế thật & OOD nhiễu | `Test ID = 0.9952`; `H ngang (-94°) = 0.9993`; `K nghiêng ASL = 0.9999`; `OOD jitter_035 = 0.0066` | PASS |
-| Lọc khoảng cách `Distance-Filtered OE` (`23.944` mẫu OOD) | Sinh đủ `23.944 / 23.944` mẫu; **100% thỏa `min_d = 3.500 >= d_safe`** (loại sạch mẫu OOD va chạm với `G, H, K, U, R, 0`) | PASS |
+Toàn bộ số liệu dưới đây được đo trực tiếp từ file `models/static_gesture_mlp.onnx` (`v5`, SHA-256 `2b5ba25cc48af7c55f5d24aaa00142d5c750d78941bae766e71015c53cd4d4dc`) qua `scripts/package_onnx_bundle.py` và bộ stress-test trên CPU `.venv311`:
 
-### 6.4. Quy trình huấn luyện và đóng gói mô hình `v5`
+- **Kiến trúc nhúng trong đồ thị ONNX:** `dense_1: [227, 256]`, `finger_relation_dense: [7, 16]`, `probs: [80, 34]`, `ood_gate: [227, 272]` (272 cụm prototype `227D`).
+- **Hiệu năng tổng quát (2 tay):**
+  - Validation gốc / lật gương (34 nhãn): **`90.62%` / `90.32%`** (Chế độ Chữ `93.71% / 93.94%`, Số `95.34% / 95.29%`).
+  - Test gốc / lật gương (34 nhãn): **`90.63%` / `91.10%`**, trung bình 2 tay **`90.86%`**.
+  - **Test Chế độ Chữ (`A–Y`):** gốc **`96.39%`**, lật gương **`97.59%`** (tăng `+1.90%` đến `+2.18%` so với `v3`).
+  - **Tốc độ CPU (1 khung hình):** median **`0.1411 ms`** (`p95 = 0.3111 ms`).
+- **Kiểm thử từ chối ký hiệu lạ (OOD, ngưỡng `0.75`) — So sánh `v3` vs `v5`:**
+  - `v3` (không có OOD Gate / OE): chỉ từ chối trung bình `24.4%`, lọt số `'0'` lên tới `14.4%–25.7%`.
+  - **`v5` (227D + OOD Gate + Distance-Filtered OE):** từ chối trung bình **`99.55%`**, tỷ lệ lọt số `'0'` (`>= 0.75`) = **`0.0%` trên cả 5 nhóm**:
 
-1. Tải **cả 2 tệp** `src/model.py` và `02_train.py` lên Google Colab.
-2. Chạy huấn luyện:
+| Nhóm đầu vào lạ (OOD) | `v3` — Từ chối (`<0.75`) / Lọt `'0'` | `v5` — Từ chối (`<0.75`) / Lọt `'0'` | `v5` Mean Conf |
+| --- | --- | --- | --- |
+| Bàn tay úp ngược (`back_of_hand`) | 23.5% / 2.8% | **100.0% / 0.0%** | `0.123` |
+| Bàn tay xoay ngược 180° (`rotated_180`) | 9.8% / 15.4% | **100.0% / 0.0%** | `0.065` |
+| Chuyển tiếp giữa 2 ký hiệu (`midpoint_transitions`) | 34.7% / 6.0% | **97.8% / 0.0%** | `0.181` |
+| Dáng tay biến dạng (`jitter_035`) | 28.3% / 14.4% | **100.0% / 0.0%** | `0.030` |
+| Nhiễu ngẫu nhiên (`noise_050`) | 25.8% / 25.7% | **100.0% / 0.0%** | `0.029` |
+
+- **Kiểm chứng tính nhất quán suy luận trên `.venv311` (`Python 3.11.9`, `onnxruntime 1.31.1`):** `batch1_vs_batchN_max_diff = 0.0`, `mirror_x_verified = True`, `ood_rejection_verified = True`, tương thích 100% với `03_app.py` và `api.py`.
+
+| Kịch bản kiểm thử nhóm `G, H, K, U, R` (trên ONNX thật) | Bản `v4` cũ (`196D`) | Bản `v5` mới (`227D`) | Trạng thái |
+| --- | --- | --- | --- |
+| Chữ **`K`** (Test gốc / lật gương — vượt ngưỡng `>= 0.75`) | 50.3% / 50.3% (`conf 0.59`) | **`100.0%` / `100.0%`** (`conf 0.894`) | PASS |
+| Chữ **`K`** nghiêng ngón giữa kiểu ASL ngoài webcam | ~10–30% | **`100.0%`** (`>=0.75: 100.0%`, `conf 0.894`) | PASS |
+| Chữ **`U`** (Test gốc / lật gương — vượt ngưỡng `>= 0.75`) | 49.5% / 71.2% (`conf 0.72`) | **`100.0%` / `100.0%`** (`conf 0.965`) | PASS |
+| Stress-test chữ **`U`** khép sát song song `25% / 45% / 65%` | 47.0% / 17.2% / 0.0% | **`100.0%` / `100.0%` / `100.0%`** (`pU = 0.942–0.966`) | PASS |
+| Stress-test chữ **`U`** nghiêng `x*0.80` / áp út cao / cái cao | 0.0% / 0.0% / 0.0% | **`100.0%` / `100.0%` / `100.0%`** (`pU = 0.948–0.980`) | PASS |
+| Chữ **`R`** (Test gốc / lật gương — `acc` / `>= 0.75`) | 100.0% / 100.0% (`>=0.75`: 60.0% / 8.7%) | **`99.5%` / `100.0%`** (`>=0.75`: **`66.2%` / `92.8%`**) | PASS |
+| Chữ **`H`** (Test gốc / lật gương — `acc` / `>= 0.75`) | 79.2% / 100.0% (`>=0.75`: 0.0% / 4.6%) | **`100.0%` / `97.5%`** (`>=0.75`: **`32.0%` / `61.4%`**) | Cải thiện mạnh |
+| Chữ **`H`** xoay ngang `-94°` ngoài webcam | ~0% | **`acc 100.0%`** (`mean_conf 0.600`) | Cải thiện mạnh |
+
+*(Ghi chú: Test `G` ở bản `v5` còn 1 phần mẫu trên P10 nhầm sang `0` với `conf` thấp `0.439`, nhưng trên chế độ Chữ `A–Y` độ chính xác toàn cục đạt tới `96.39%–97.59%`.)*
+
+### 6.4. Quy trình tái lập huấn luyện trên Colab & đóng gói phát hành `v5` (đã hoàn tất)
+
+1. **Kéo mã nguồn trên Google Colab** (nhánh `feat/upgrade_mlp`, commit `1f18662c`):
    ```bash
-   !python 02_train.py
+   git clone -b feat/upgrade_mlp https://github.com/BaoUyen22/Hand-Tracking.git /content/Hand-Tracking
+   cd /content/Hand-Tracking && git fetch origin feat/upgrade_mlp && git reset --hard origin/feat/upgrade_mlp
    ```
-   *(kiểm tra trực tiếp bảng `CHẨN ĐOÁN NHÓM KÝ HIỆU TRỌNG TÂM (G, H, K, U, 0)` ở cuối log).*
-3. Tải `models/static_gesture_mlp.onnx` về ghi đè trong thư mục `models/` trên máy cục bộ và chạy lệnh cập nhật metadata + báo cáo kiểm chứng độc lập:
+2. **Cài gói xuất ONNX tương thích Colab Python `3.13.18`** *(lưu ý kỹ thuật: không khóa `onnx<1.18` vì bản 1.17 chưa có wheel biên dịch sẵn cho Python 3.13 gây lỗi `Failed building wheel for onnx`; dùng bản `onnx` mới nhất có sẵn wheel vẫn xuất chuẩn `opset=13` chạy hoàn toàn bình thường trên Python `3.11.9` cục bộ)*:
+   ```bash
+   pip install -q onnx onnxruntime flatbuffers
+   pip install -q --no-deps git+https://github.com/onnx/tensorflow-onnx
+   ```
+3. **Huấn luyện và xuất ONNX trên Colab:**
+   ```bash
+   python 02_train.py
+   ```
+4. **Đưa file về máy cục bộ & đóng gói kiểm chứng** *(chép file tải về thành đúng tên `models/static_gesture_mlp.onnx` — lưu ý đổi tên nếu trình duyệt tự thêm hậu tố `(1)`)*:
    ```powershell
-   .\.venv311\Scripts\python.exe scripts/package_onnx_bundle.py
+   .\.venv311\Scripts\python.exe scripts/package_onnx_bundle.py --model-version static_mlp_v5_handgeom227_both_hands_ood
    ```
+   Các tệp phát hành đã được cập nhật đồng bộ: `models/static_gesture_mlp.onnx`, `models/classes.json`, `models/model_metadata.json`, `results/evaluation_summary.json`, `results/error_gallery.json`, `results/confusion_matrix_34.png`.
 
 ---
 
@@ -219,5 +253,7 @@ Toàn bộ giải pháp được thiết kế để **hạn chế sửa code t�
 3. **Vì sao chọn lật gương lúc train thay vì dùng `multi_handedness` ở webcam?** Vì `multi_handedness` là bộ phân loại phụ dễ đoán nhầm trái/phải ở ký hiệu nghiêng (`C, O, 0, P, Q`). Dạy mô hình bất biến gương ngay khi train giúp giữ nguyên hợp đồng `63D -> 34 lớp` và thống nhất hành vi giữa Desktop với Web.
 4. **Chứng minh hiệu quả bản `v3` thế nào?** Test gốc đạt `91.20%` (Số `99.49%`, Chữ `94.49%`), còn Test lật gương tăng từ `7.26%` lên `90.02%`, kéo trung bình 2 tay từ `49.90%` lên `90.61%` và Validation gốc tăng từ `86.82%` lên `89.93%`.
 5. **Vì sao ký hiệu lạ hay nhảy ra số `0` và cách xử lý gốc rễ?** Do lớp `0` có phương sai nội lớp lớn gấp 2–5 lần các lớp khác kết hợp tính chất tự tin ảo của Softmax đóng. Hướng xử lý là kết hợp Outlier Exposure (mục tiêu phân phối đều $1/34$) và cổng khoảng cách prototype nhúng thẳng trong ONNX mà không cần phá hợp đồng 34 nhãn.
-6. **Vì sao ở `v4` các chữ `G, H, K, U` bị tụt độ tin cậy và vì sao chọn cải thiện thuật toán thay vì thu thêm dữ liệu ngay?** Chẩn đoán thực nghiệm chỉ ra thủ phạm chính là mẫu OOD tổng hợp chưa lọc khoảng cách (`ood_rot` xoay `G/H` đè sang bản lật gương; `ood_back` đè lên `K` và `0`) kết hợp thiếu đặc trưng hình học có dấu và độ lệch góc nghiêng của `G/H/K` ngoài webcam. Giải quyết bằng nâng cấp đặc trưng `226D` + tăng cường động học + `Distance-Filtered OE` (`d_min >= d_safe`) + trọng số lớp khó giải quyết trực tiếp tận gốc mà chỉ sửa đúng 2 file huấn luyện.
-7. **Tính năng nhận diện ảnh tĩnh có đảm bảo đồng nhất mô hình không?** Có. `03_app.py` dùng chung đúng tệp `models/static_gesture_mlp.onnx` và hàm chuẩn hóa `src/features.py` (`63D`), tách riêng `static_image_mode=True` cho ảnh rời và dùng `time.perf_counter()` để loại bỏ hoàn toàn lỗi chia cho 0 trên Windows.
+6. **Vì sao ở `v4` các chữ `G, H, K, U` bị tụt độ tin cậy và vì sao chọn cải thiện thuật toán thay vì thu thêm dữ liệu ngay?** Chẩn đoán thực nghiệm chỉ ra thủ phạm chính là mẫu OOD tổng hợp chưa lọc khoảng cách (`ood_rot` xoay `G/H` đè sang bản lật gương; `ood_back` đè lên `K` và `0`) kết hợp thiếu đặc trưng hình học có dấu và độ lệch góc nghiêng của `G/H/K` ngoài webcam. Giải quyết bằng nâng cấp đặc trưng **`227D`** + nhánh tắt `FingerRelationSliceLayer` + tăng cường động học + `Distance-Filtered OE` (`d_min >= d_safe`) + trọng số lớp khó đã đẩy `K` và `U` lên `100.0%` (`>= 0.75`) trên Test và nâng Chế độ Chữ lên `96.39%–97.59%` mà chỉ sửa đúng 2 file huấn luyện.
+7. **Làm sao phân biệt dứt điểm chữ `U` và chữ `R` khi cùng dựng 2 ngón trỏ–giữa?** Hai chữ tách biệt tuyệt đối bởi 3 đặc trưng bất biến 2 tay: `sg_tip` (độ lệch ngang có dấu ở đầu ngón), `sg_slope = sg_tip - sg_pip` (độ hội tụ dọc thân ngón: `U ≈ -0.03` song song vs `R ≈ -0.19` hội tụ/chéo) và `cross_idx_mid` (góc cắt 2 vector ngón). Nhánh tắt `FingerRelationSliceLayer (7D -> BN -> Dense 16)` đưa thẳng tín hiệu này vào tầng phân loại cuối mà không bị 220 chiều khác làm loãng, kết hợp tăng cường `U` khép sát song song (`15%–58%`) và `R` bắt chéo nhẹ giúp `U` đạt `100.0%` trên mọi bài stress-test khép sát (`pU = 0.942–0.980`).
+8. **Tính năng nhận diện ảnh tĩnh có đảm bảo đồng nhất mô hình không?** Có. `03_app.py` dùng chung đúng tệp `models/static_gesture_mlp.onnx` và hàm chuẩn hóa `src/features.py` (`63D`), tách riêng `static_image_mode=True` cho ảnh rời và dùng `time.perf_counter()` để loại bỏ hoàn toàn lỗi chia cho 0 trên Windows.
+9. **Train trên Google Colab (Python 3.13) rồi mang về máy chạy Python 3.11 (`.venv311`) có tương thích hoàn toàn không?** Có. Mô hình được xuất theo chuẩn nhị phân **ONNX opset 13** (độc lập phiên bản Python), đã kiểm chứng trực tiếp bằng `onnxruntime 1.31.1` trên `.venv311` (`Python 3.11.9`) với `batch1_vs_batchN_max_diff = 0.0`, độ trễ `0.1411 ms/frame` và tỷ lệ từ chối OOD `99.55%`.

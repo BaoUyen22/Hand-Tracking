@@ -1,5 +1,5 @@
 {
-  "total_errors_test": 585,
+  "total_errors_test": 623,
   "samples": [
     {
       "sample_id": "RAW_000010",
@@ -7,17 +7,8 @@
       "relative_path": "0/P10_0_909.jpg",
       "true_label": "0",
       "pred_label": "C",
-      "pred_confidence": 0.9023,
-      "true_confidence": 0.0976
-    },
-    {
-      "sample_id": "RAW_000013",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_912.jpg",
-      "true_label": "0",
-      "pred_label": "C",
-      "pred_confidence": 0.8381,
-      "true_confidence": 0.1617
+      "pred_confidence": 0.2962,
+      "true_confidence": 0.1166
     },
     {
       "sample_id": "RAW_000018",
@@ -25,8 +16,8 @@
       "relative_path": "0/P10_0_917.jpg",
       "true_label": "0",
       "pred_label": "C",
-      "pred_confidence": 0.9043,
-      "true_confidence": 0.0956
+      "pred_confidence": 0.2608,
+      "true_confidence": 0.2022
     },
     {
       "sample_id": "RAW_000033",
@@ -34,1802 +25,8 @@
       "relative_path": "0/P10_0_932.jpg",
       "true_label": "0",
       "pred_label": "5",
-      "pred_confidence": 0.5852,
-      "true_confidence": 0.2823
-    },
-    {
-      "sample_id": "RAW_000048",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_947.jpg",
-      "true_label": "0",
-      "pred_label": "5",
-      "pred_confidence": 0.9917,
-      "true_confidence": 0.004
-    },
-    {
-      "sample_id": "RAW_000071",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_970.jpg",
-      "true_label": "0",
-      "pred_label": "5",
-      "pred_confidence": 0.725,
-      "true_confidence": 0.2606
-    },
-    {
-      "sample_id": "RAW_000075",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_974.jpg",
-      "true_label": "0",
-      "pred_label": "5",
-      "pred_confidence": 0.6577,
-      "true_confidence": 0.3068
-    },
-    {
-      "sample_id": "RAW_000079",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_978.jpg",
-      "true_label": "0",
-      "pred_label": "5",
-      "pred_confidence": 0.9089,
-      "true_confidence": 0.0821
-    },
-    {
-      "sample_id": "RAW_000092",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_991.jpg",
-      "true_label": "0",
-      "pred_label": "5",
-      "pred_confidence": 0.5072,
-      "true_confidence": 0.488
-    },
-    {
-      "sample_id": "RAW_001001",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_1000.jpg",
-      "true_label": "1",
-      "pred_label": "4",
-      "pred_confidence": 0.72,
-      "true_confidence": 0.2667
-    },
-    {
-      "sample_id": "RAW_001019",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_918.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.5334,
-      "true_confidence": 0.4298
-    },
-    {
-      "sample_id": "RAW_001021",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_920.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.6455,
-      "true_confidence": 0.3231
-    },
-    {
-      "sample_id": "RAW_001022",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_921.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.499,
-      "true_confidence": 0.467
-    },
-    {
-      "sample_id": "RAW_001023",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_922.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.7232,
-      "true_confidence": 0.2571
-    },
-    {
-      "sample_id": "RAW_001024",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_923.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.4913,
-      "true_confidence": 0.4689
-    },
-    {
-      "sample_id": "RAW_001027",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_926.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.4867,
-      "true_confidence": 0.4615
-    },
-    {
-      "sample_id": "RAW_001031",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_930.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.5343,
-      "true_confidence": 0.4092
-    },
-    {
-      "sample_id": "RAW_001038",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_937.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.5323,
-      "true_confidence": 0.4339
-    },
-    {
-      "sample_id": "RAW_001096",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_995.jpg",
-      "true_label": "1",
-      "pred_label": "4",
-      "pred_confidence": 0.5145,
-      "true_confidence": 0.4379
-    },
-    {
-      "sample_id": "RAW_001099",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_998.jpg",
-      "true_label": "1",
-      "pred_label": "4",
-      "pred_confidence": 0.7149,
-      "true_confidence": 0.2515
-    },
-    {
-      "sample_id": "RAW_001100",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_999.jpg",
-      "true_label": "1",
-      "pred_label": "4",
-      "pred_confidence": 0.8035,
-      "true_confidence": 0.1785
-    },
-    {
-      "sample_id": "RAW_002001",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_1000.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9442,
-      "true_confidence": 0.0253
-    },
-    {
-      "sample_id": "RAW_002002",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_901.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9879,
-      "true_confidence": 0.0033
-    },
-    {
-      "sample_id": "RAW_002003",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_902.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9967,
-      "true_confidence": 0.0008
-    },
-    {
-      "sample_id": "RAW_002004",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_903.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9028,
-      "true_confidence": 0.0516
-    },
-    {
-      "sample_id": "RAW_002005",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_904.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9916,
-      "true_confidence": 0.0026
-    },
-    {
-      "sample_id": "RAW_002006",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_905.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9912,
-      "true_confidence": 0.0017
-    },
-    {
-      "sample_id": "RAW_002007",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_906.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9949,
-      "true_confidence": 0.001
-    },
-    {
-      "sample_id": "RAW_002009",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_908.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9951,
-      "true_confidence": 0.0014
-    },
-    {
-      "sample_id": "RAW_002010",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_909.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9941,
-      "true_confidence": 0.0021
-    },
-    {
-      "sample_id": "RAW_002011",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_910.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9961,
-      "true_confidence": 0.0011
-    },
-    {
-      "sample_id": "RAW_002012",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_911.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9974,
-      "true_confidence": 0.0006
-    },
-    {
-      "sample_id": "RAW_002013",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_912.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9915,
-      "true_confidence": 0.0043
-    },
-    {
-      "sample_id": "RAW_002014",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_913.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9917,
-      "true_confidence": 0.0021
-    },
-    {
-      "sample_id": "RAW_002015",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_914.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9924,
-      "true_confidence": 0.0028
-    },
-    {
-      "sample_id": "RAW_002016",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_915.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9933,
-      "true_confidence": 0.0026
-    },
-    {
-      "sample_id": "RAW_002017",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_916.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9941,
-      "true_confidence": 0.0023
-    },
-    {
-      "sample_id": "RAW_002018",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_917.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9942,
-      "true_confidence": 0.0025
-    },
-    {
-      "sample_id": "RAW_002019",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_918.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9877,
-      "true_confidence": 0.0046
-    },
-    {
-      "sample_id": "RAW_002020",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_919.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9959,
-      "true_confidence": 0.0011
-    },
-    {
-      "sample_id": "RAW_002021",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_920.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9973,
-      "true_confidence": 0.0006
-    },
-    {
-      "sample_id": "RAW_002022",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_921.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.991,
-      "true_confidence": 0.0035
-    },
-    {
-      "sample_id": "RAW_002023",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_922.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9921,
-      "true_confidence": 0.0033
-    },
-    {
-      "sample_id": "RAW_002024",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_923.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9907,
-      "true_confidence": 0.005
-    },
-    {
-      "sample_id": "RAW_002025",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_924.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9898,
-      "true_confidence": 0.0026
-    },
-    {
-      "sample_id": "RAW_002026",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_925.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9918,
-      "true_confidence": 0.0031
-    },
-    {
-      "sample_id": "RAW_002027",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_926.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9936,
-      "true_confidence": 0.0026
-    },
-    {
-      "sample_id": "RAW_002028",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_927.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9959,
-      "true_confidence": 0.0015
-    },
-    {
-      "sample_id": "RAW_002029",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_928.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9925,
-      "true_confidence": 0.0038
-    },
-    {
-      "sample_id": "RAW_002030",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_929.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9928,
-      "true_confidence": 0.0033
-    },
-    {
-      "sample_id": "RAW_002031",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_930.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9923,
-      "true_confidence": 0.0024
-    },
-    {
-      "sample_id": "RAW_002032",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_931.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9942,
-      "true_confidence": 0.0022
-    },
-    {
-      "sample_id": "RAW_002033",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_932.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9896,
-      "true_confidence": 0.0031
-    },
-    {
-      "sample_id": "RAW_002034",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_933.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9849,
-      "true_confidence": 0.0047
-    },
-    {
-      "sample_id": "RAW_002035",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_934.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9904,
-      "true_confidence": 0.0038
-    },
-    {
-      "sample_id": "RAW_002036",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_935.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9962,
-      "true_confidence": 0.0009
-    },
-    {
-      "sample_id": "RAW_002037",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_936.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9928,
-      "true_confidence": 0.0021
-    },
-    {
-      "sample_id": "RAW_002038",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_937.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9899,
-      "true_confidence": 0.0037
-    },
-    {
-      "sample_id": "RAW_002039",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_938.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9856,
-      "true_confidence": 0.0052
-    },
-    {
-      "sample_id": "RAW_002040",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_939.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9934,
-      "true_confidence": 0.0018
-    },
-    {
-      "sample_id": "RAW_002041",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_940.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9807,
-      "true_confidence": 0.0066
-    },
-    {
-      "sample_id": "RAW_002042",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_941.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9741,
-      "true_confidence": 0.0106
-    },
-    {
-      "sample_id": "RAW_002043",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_942.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9815,
-      "true_confidence": 0.0078
-    },
-    {
-      "sample_id": "RAW_002044",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_943.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9885,
-      "true_confidence": 0.006
-    },
-    {
-      "sample_id": "RAW_002045",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_944.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9917,
-      "true_confidence": 0.0022
-    },
-    {
-      "sample_id": "RAW_002046",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_945.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9893,
-      "true_confidence": 0.0037
-    },
-    {
-      "sample_id": "RAW_002047",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_946.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9949,
-      "true_confidence": 0.0018
-    },
-    {
-      "sample_id": "RAW_002048",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_947.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9953,
-      "true_confidence": 0.0016
-    },
-    {
-      "sample_id": "RAW_002049",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_948.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9916,
-      "true_confidence": 0.0027
-    },
-    {
-      "sample_id": "RAW_002050",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_949.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9718,
-      "true_confidence": 0.0111
-    },
-    {
-      "sample_id": "RAW_002051",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_950.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9853,
-      "true_confidence": 0.006
-    },
-    {
-      "sample_id": "RAW_002052",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_951.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9873,
-      "true_confidence": 0.0071
-    },
-    {
-      "sample_id": "RAW_002053",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_952.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9846,
-      "true_confidence": 0.005
-    },
-    {
-      "sample_id": "RAW_002054",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_953.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9738,
-      "true_confidence": 0.0113
-    },
-    {
-      "sample_id": "RAW_002055",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_954.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9552,
-      "true_confidence": 0.0224
-    },
-    {
-      "sample_id": "RAW_002056",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_955.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9884,
-      "true_confidence": 0.0053
-    },
-    {
-      "sample_id": "RAW_002057",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_956.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9895,
-      "true_confidence": 0.0032
-    },
-    {
-      "sample_id": "RAW_002058",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_957.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9953,
-      "true_confidence": 0.0012
-    },
-    {
-      "sample_id": "RAW_002059",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_958.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9735,
-      "true_confidence": 0.0156
-    },
-    {
-      "sample_id": "RAW_002060",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_959.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.968,
-      "true_confidence": 0.0069
-    },
-    {
-      "sample_id": "RAW_002061",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_960.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9604,
-      "true_confidence": 0.008
-    },
-    {
-      "sample_id": "RAW_002062",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_961.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9805,
-      "true_confidence": 0.0064
-    },
-    {
-      "sample_id": "RAW_002063",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_962.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9691,
-      "true_confidence": 0.0136
-    },
-    {
-      "sample_id": "RAW_002064",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_963.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9633,
-      "true_confidence": 0.0161
-    },
-    {
-      "sample_id": "RAW_002065",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_964.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9619,
-      "true_confidence": 0.028
-    },
-    {
-      "sample_id": "RAW_002066",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_965.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9703,
-      "true_confidence": 0.0197
-    },
-    {
-      "sample_id": "RAW_002067",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_966.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9659,
-      "true_confidence": 0.0141
-    },
-    {
-      "sample_id": "RAW_002068",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_967.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9692,
-      "true_confidence": 0.0155
-    },
-    {
-      "sample_id": "RAW_002069",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_968.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9932,
-      "true_confidence": 0.0018
-    },
-    {
-      "sample_id": "RAW_002070",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_969.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9649,
-      "true_confidence": 0.0114
-    },
-    {
-      "sample_id": "RAW_002071",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_970.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9656,
-      "true_confidence": 0.0148
-    },
-    {
-      "sample_id": "RAW_002072",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_971.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9202,
-      "true_confidence": 0.0344
-    },
-    {
-      "sample_id": "RAW_002073",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_972.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.898,
-      "true_confidence": 0.052
-    },
-    {
-      "sample_id": "RAW_002074",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_973.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.934,
-      "true_confidence": 0.0263
-    },
-    {
-      "sample_id": "RAW_002075",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_974.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9578,
-      "true_confidence": 0.0118
-    },
-    {
-      "sample_id": "RAW_002076",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_975.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9483,
-      "true_confidence": 0.0192
-    },
-    {
-      "sample_id": "RAW_002077",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_976.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9805,
-      "true_confidence": 0.0075
-    },
-    {
-      "sample_id": "RAW_002078",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_977.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9364,
-      "true_confidence": 0.0319
-    },
-    {
-      "sample_id": "RAW_002079",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_978.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.941,
-      "true_confidence": 0.0226
-    },
-    {
-      "sample_id": "RAW_002080",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_979.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9847,
-      "true_confidence": 0.0067
-    },
-    {
-      "sample_id": "RAW_002081",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_980.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9382,
-      "true_confidence": 0.022
-    },
-    {
-      "sample_id": "RAW_002082",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_981.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9196,
-      "true_confidence": 0.032
-    },
-    {
-      "sample_id": "RAW_002083",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_982.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9162,
-      "true_confidence": 0.0425
-    },
-    {
-      "sample_id": "RAW_002084",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_983.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9279,
-      "true_confidence": 0.026
-    },
-    {
-      "sample_id": "RAW_002085",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_984.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.8054,
-      "true_confidence": 0.1442
-    },
-    {
-      "sample_id": "RAW_002086",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_985.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.8619,
-      "true_confidence": 0.0522
-    },
-    {
-      "sample_id": "RAW_002087",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_986.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.908,
-      "true_confidence": 0.0287
-    },
-    {
-      "sample_id": "RAW_002088",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_987.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9238,
-      "true_confidence": 0.0239
-    },
-    {
-      "sample_id": "RAW_002089",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_988.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.7865,
-      "true_confidence": 0.0997
-    },
-    {
-      "sample_id": "RAW_002090",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_989.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.8786,
-      "true_confidence": 0.0751
-    },
-    {
-      "sample_id": "RAW_002091",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_990.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9958,
-      "true_confidence": 0.0012
-    },
-    {
-      "sample_id": "RAW_002092",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_991.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9089,
-      "true_confidence": 0.0366
-    },
-    {
-      "sample_id": "RAW_002093",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_992.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9049,
-      "true_confidence": 0.0519
-    },
-    {
-      "sample_id": "RAW_002094",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_993.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9107,
-      "true_confidence": 0.0429
-    },
-    {
-      "sample_id": "RAW_002095",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_994.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9045,
-      "true_confidence": 0.0344
-    },
-    {
-      "sample_id": "RAW_002096",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_995.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.8811,
-      "true_confidence": 0.0375
-    },
-    {
-      "sample_id": "RAW_002097",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_996.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9137,
-      "true_confidence": 0.0199
-    },
-    {
-      "sample_id": "RAW_002098",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_997.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.9232,
-      "true_confidence": 0.0294
-    },
-    {
-      "sample_id": "RAW_002099",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_998.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.8977,
-      "true_confidence": 0.0588
-    },
-    {
-      "sample_id": "RAW_002100",
-      "participant_id": "P10",
-      "relative_path": "2/P10_2_999.jpg",
-      "true_label": "2",
-      "pred_label": "V",
-      "pred_confidence": 0.7,
-      "true_confidence": 0.1594
-    },
-    {
-      "sample_id": "RAW_006901",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_801.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8833,
-      "true_confidence": 0.1167
-    },
-    {
-      "sample_id": "RAW_006902",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_802.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.93,
-      "true_confidence": 0.07
-    },
-    {
-      "sample_id": "RAW_006903",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_803.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.9265,
-      "true_confidence": 0.0735
-    },
-    {
-      "sample_id": "RAW_006904",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_804.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.9236,
-      "true_confidence": 0.0764
-    },
-    {
-      "sample_id": "RAW_006905",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_805.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.9307,
-      "true_confidence": 0.0693
-    },
-    {
-      "sample_id": "RAW_006906",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_806.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.9153,
-      "true_confidence": 0.0847
-    },
-    {
-      "sample_id": "RAW_006907",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_807.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7841,
-      "true_confidence": 0.2159
-    },
-    {
-      "sample_id": "RAW_006908",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_808.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8625,
-      "true_confidence": 0.1375
-    },
-    {
-      "sample_id": "RAW_006909",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_809.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.942,
-      "true_confidence": 0.058
-    },
-    {
-      "sample_id": "RAW_006910",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_810.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.9385,
-      "true_confidence": 0.0615
-    },
-    {
-      "sample_id": "RAW_006911",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_811.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.9018,
-      "true_confidence": 0.0981
-    },
-    {
-      "sample_id": "RAW_006912",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_812.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8744,
-      "true_confidence": 0.1255
-    },
-    {
-      "sample_id": "RAW_006913",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_813.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8633,
-      "true_confidence": 0.1366
-    },
-    {
-      "sample_id": "RAW_006914",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_814.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6016,
-      "true_confidence": 0.3983
-    },
-    {
-      "sample_id": "RAW_006915",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_815.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8524,
-      "true_confidence": 0.1475
-    },
-    {
-      "sample_id": "RAW_006916",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_816.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6557,
-      "true_confidence": 0.3442
-    },
-    {
-      "sample_id": "RAW_006917",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_817.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8695,
-      "true_confidence": 0.1305
-    },
-    {
-      "sample_id": "RAW_006918",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_818.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8692,
-      "true_confidence": 0.1308
-    },
-    {
-      "sample_id": "RAW_006919",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_819.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.859,
-      "true_confidence": 0.141
-    },
-    {
-      "sample_id": "RAW_006920",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_820.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8293,
-      "true_confidence": 0.1707
-    },
-    {
-      "sample_id": "RAW_006921",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_821.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7044,
-      "true_confidence": 0.2956
-    },
-    {
-      "sample_id": "RAW_006922",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_822.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7771,
-      "true_confidence": 0.2229
-    },
-    {
-      "sample_id": "RAW_006923",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_823.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8231,
-      "true_confidence": 0.1769
-    },
-    {
-      "sample_id": "RAW_006924",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_824.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.82,
-      "true_confidence": 0.18
-    },
-    {
-      "sample_id": "RAW_006925",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_825.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.814,
-      "true_confidence": 0.186
-    },
-    {
-      "sample_id": "RAW_006926",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_826.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8147,
-      "true_confidence": 0.1853
-    },
-    {
-      "sample_id": "RAW_006927",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_827.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7807,
-      "true_confidence": 0.2193
-    },
-    {
-      "sample_id": "RAW_006928",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_828.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7786,
-      "true_confidence": 0.2214
-    },
-    {
-      "sample_id": "RAW_006929",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_829.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6213,
-      "true_confidence": 0.3787
-    },
-    {
-      "sample_id": "RAW_006930",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_830.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7233,
-      "true_confidence": 0.2767
-    },
-    {
-      "sample_id": "RAW_006931",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_831.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7663,
-      "true_confidence": 0.2337
-    },
-    {
-      "sample_id": "RAW_006932",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_832.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8304,
-      "true_confidence": 0.1696
-    },
-    {
-      "sample_id": "RAW_006933",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_833.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6971,
-      "true_confidence": 0.3028
-    },
-    {
-      "sample_id": "RAW_006934",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_834.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7622,
-      "true_confidence": 0.2378
-    },
-    {
-      "sample_id": "RAW_006935",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_835.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6575,
-      "true_confidence": 0.3425
-    },
-    {
-      "sample_id": "RAW_006936",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_836.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7964,
-      "true_confidence": 0.2036
-    },
-    {
-      "sample_id": "RAW_006937",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_837.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8763,
-      "true_confidence": 0.1237
-    },
-    {
-      "sample_id": "RAW_006938",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_838.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7424,
-      "true_confidence": 0.2576
-    },
-    {
-      "sample_id": "RAW_006939",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_839.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7366,
-      "true_confidence": 0.2633
-    },
-    {
-      "sample_id": "RAW_006940",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_840.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8609,
-      "true_confidence": 0.1391
-    },
-    {
-      "sample_id": "RAW_006941",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_841.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8618,
-      "true_confidence": 0.1382
-    },
-    {
-      "sample_id": "RAW_006942",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_842.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8195,
-      "true_confidence": 0.1805
-    },
-    {
-      "sample_id": "RAW_006943",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_843.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8435,
-      "true_confidence": 0.1565
-    },
-    {
-      "sample_id": "RAW_006944",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_844.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8283,
-      "true_confidence": 0.1716
-    },
-    {
-      "sample_id": "RAW_006945",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_845.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6917,
-      "true_confidence": 0.3083
-    },
-    {
-      "sample_id": "RAW_006946",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_846.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8531,
-      "true_confidence": 0.1469
-    },
-    {
-      "sample_id": "RAW_006947",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_847.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6183,
-      "true_confidence": 0.3817
-    },
-    {
-      "sample_id": "RAW_006948",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_848.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.621,
-      "true_confidence": 0.3789
-    },
-    {
-      "sample_id": "RAW_006949",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_849.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7461,
-      "true_confidence": 0.2539
-    },
-    {
-      "sample_id": "RAW_006950",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_850.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5928,
-      "true_confidence": 0.4072
-    },
-    {
-      "sample_id": "RAW_006951",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_851.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6344,
-      "true_confidence": 0.3656
-    },
-    {
-      "sample_id": "RAW_006952",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_852.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.502,
-      "true_confidence": 0.4979
-    },
-    {
-      "sample_id": "RAW_006955",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_855.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8561,
-      "true_confidence": 0.1439
-    },
-    {
-      "sample_id": "RAW_006956",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_856.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.764,
-      "true_confidence": 0.236
-    },
-    {
-      "sample_id": "RAW_006957",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_857.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8993,
-      "true_confidence": 0.1007
-    },
-    {
-      "sample_id": "RAW_006958",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_858.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7416,
-      "true_confidence": 0.2583
-    },
-    {
-      "sample_id": "RAW_006959",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_859.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5154,
-      "true_confidence": 0.4846
-    },
-    {
-      "sample_id": "RAW_006960",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_860.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7835,
-      "true_confidence": 0.2164
-    },
-    {
-      "sample_id": "RAW_006961",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_861.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5077,
-      "true_confidence": 0.4923
-    },
-    {
-      "sample_id": "RAW_006962",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_862.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5023,
-      "true_confidence": 0.4977
-    },
-    {
-      "sample_id": "RAW_006963",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_863.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5857,
-      "true_confidence": 0.4143
-    },
-    {
-      "sample_id": "RAW_006964",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_864.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5391,
-      "true_confidence": 0.4608
-    },
-    {
-      "sample_id": "RAW_006965",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_865.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6902,
-      "true_confidence": 0.3098
-    },
-    {
-      "sample_id": "RAW_006967",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_867.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6315,
-      "true_confidence": 0.3685
-    },
-    {
-      "sample_id": "RAW_006968",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_868.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.9512,
-      "true_confidence": 0.0488
-    },
-    {
-      "sample_id": "RAW_006969",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_869.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.691,
-      "true_confidence": 0.309
-    },
-    {
-      "sample_id": "RAW_006970",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_870.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6129,
-      "true_confidence": 0.3871
-    },
-    {
-      "sample_id": "RAW_006971",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_871.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7558,
-      "true_confidence": 0.2442
-    },
-    {
-      "sample_id": "RAW_006972",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_872.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6576,
-      "true_confidence": 0.3424
-    },
-    {
-      "sample_id": "RAW_006973",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_873.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8418,
-      "true_confidence": 0.1582
-    },
-    {
-      "sample_id": "RAW_006974",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_874.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7507,
-      "true_confidence": 0.2492
-    },
-    {
-      "sample_id": "RAW_006975",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_875.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8238,
-      "true_confidence": 0.1762
-    },
-    {
-      "sample_id": "RAW_006976",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_876.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8285,
-      "true_confidence": 0.1715
-    },
-    {
-      "sample_id": "RAW_006977",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_877.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.9463,
-      "true_confidence": 0.0537
-    },
-    {
-      "sample_id": "RAW_006978",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_878.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7348,
-      "true_confidence": 0.2651
-    },
-    {
-      "sample_id": "RAW_006979",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_879.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8429,
-      "true_confidence": 0.1571
-    },
-    {
-      "sample_id": "RAW_006980",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_880.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8418,
-      "true_confidence": 0.1581
-    },
-    {
-      "sample_id": "RAW_006981",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_881.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8873,
-      "true_confidence": 0.1127
-    },
-    {
-      "sample_id": "RAW_006982",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_882.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8698,
-      "true_confidence": 0.1302
-    },
-    {
-      "sample_id": "RAW_006983",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_883.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8837,
-      "true_confidence": 0.1163
-    }
-  ],
-  "total_errors_test_mirrored": 664,
-  "samples_mirrored": [
-    {
-      "sample_id": "RAW_000010",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_909.jpg",
-      "true_label": "0",
-      "pred_label": "C",
-      "pred_confidence": 0.7965,
-      "true_confidence": 0.2029
-    },
-    {
-      "sample_id": "RAW_000013",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_912.jpg",
-      "true_label": "0",
-      "pred_label": "C",
-      "pred_confidence": 0.5844,
-      "true_confidence": 0.4151
-    },
-    {
-      "sample_id": "RAW_000033",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_932.jpg",
-      "true_label": "0",
-      "pred_label": "5",
-      "pred_confidence": 0.6322,
-      "true_confidence": 0.1176
+      "pred_confidence": 0.1063,
+      "true_confidence": 0.0975
     },
     {
       "sample_id": "RAW_000035",
@@ -1837,8 +34,8 @@
       "relative_path": "0/P10_0_934.jpg",
       "true_label": "0",
       "pred_label": "5",
-      "pred_confidence": 0.6668,
-      "true_confidence": 0.1779
+      "pred_confidence": 0.1562,
+      "true_confidence": 0.1445
     },
     {
       "sample_id": "RAW_000043",
@@ -1846,8 +43,17 @@
       "relative_path": "0/P10_0_942.jpg",
       "true_label": "0",
       "pred_label": "5",
-      "pred_confidence": 0.2717,
-      "true_confidence": 0.1397
+      "pred_confidence": 0.0829,
+      "true_confidence": 0.0772
+    },
+    {
+      "sample_id": "RAW_000045",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_944.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.2175,
+      "true_confidence": 0.1831
     },
     {
       "sample_id": "RAW_000048",
@@ -1855,44 +61,8 @@
       "relative_path": "0/P10_0_947.jpg",
       "true_label": "0",
       "pred_label": "5",
-      "pred_confidence": 0.9831,
-      "true_confidence": 0.0091
-    },
-    {
-      "sample_id": "RAW_000055",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_954.jpg",
-      "true_label": "0",
-      "pred_label": "5",
-      "pred_confidence": 0.4098,
-      "true_confidence": 0.3124
-    },
-    {
-      "sample_id": "RAW_000060",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_959.jpg",
-      "true_label": "0",
-      "pred_label": "5",
-      "pred_confidence": 0.627,
-      "true_confidence": 0.2322
-    },
-    {
-      "sample_id": "RAW_000065",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_964.jpg",
-      "true_label": "0",
-      "pred_label": "5",
-      "pred_confidence": 0.5227,
-      "true_confidence": 0.3915
-    },
-    {
-      "sample_id": "RAW_000066",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_965.jpg",
-      "true_label": "0",
-      "pred_label": "5",
-      "pred_confidence": 0.6498,
-      "true_confidence": 0.2816
+      "pred_confidence": 0.3311,
+      "true_confidence": 0.1682
     },
     {
       "sample_id": "RAW_000071",
@@ -1900,26 +70,8 @@
       "relative_path": "0/P10_0_970.jpg",
       "true_label": "0",
       "pred_label": "5",
-      "pred_confidence": 0.8726,
-      "true_confidence": 0.0962
-    },
-    {
-      "sample_id": "RAW_000072",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_971.jpg",
-      "true_label": "0",
-      "pred_label": "5",
-      "pred_confidence": 0.3729,
-      "true_confidence": 0.3275
-    },
-    {
-      "sample_id": "RAW_000073",
-      "participant_id": "P10",
-      "relative_path": "0/P10_0_972.jpg",
-      "true_label": "0",
-      "pred_label": "5",
-      "pred_confidence": 0.4339,
-      "true_confidence": 0.3817
+      "pred_confidence": 0.1797,
+      "true_confidence": 0.1414
     },
     {
       "sample_id": "RAW_000075",
@@ -1927,8 +79,26 @@
       "relative_path": "0/P10_0_974.jpg",
       "true_label": "0",
       "pred_label": "5",
-      "pred_confidence": 0.6982,
-      "true_confidence": 0.1849
+      "pred_confidence": 0.1185,
+      "true_confidence": 0.1107
+    },
+    {
+      "sample_id": "RAW_000076",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_975.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.3729,
+      "true_confidence": 0.313
+    },
+    {
+      "sample_id": "RAW_000077",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_976.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.2974,
+      "true_confidence": 0.2416
     },
     {
       "sample_id": "RAW_000079",
@@ -1936,8 +106,53 @@
       "relative_path": "0/P10_0_978.jpg",
       "true_label": "0",
       "pred_label": "5",
-      "pred_confidence": 0.9276,
-      "true_confidence": 0.0476
+      "pred_confidence": 0.1693,
+      "true_confidence": 0.1186
+    },
+    {
+      "sample_id": "RAW_000081",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_980.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.355,
+      "true_confidence": 0.2622
+    },
+    {
+      "sample_id": "RAW_000082",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_981.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.4671,
+      "true_confidence": 0.2314
+    },
+    {
+      "sample_id": "RAW_000083",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_982.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.3624,
+      "true_confidence": 0.2512
+    },
+    {
+      "sample_id": "RAW_000086",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_985.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.1696,
+      "true_confidence": 0.1595
+    },
+    {
+      "sample_id": "RAW_000087",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_986.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.3561,
+      "true_confidence": 0.2337
     },
     {
       "sample_id": "RAW_000089",
@@ -1945,8 +160,17 @@
       "relative_path": "0/P10_0_988.jpg",
       "true_label": "0",
       "pred_label": "5",
-      "pred_confidence": 0.6919,
-      "true_confidence": 0.2204
+      "pred_confidence": 0.1478,
+      "true_confidence": 0.1292
+    },
+    {
+      "sample_id": "RAW_000090",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_989.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.1537,
+      "true_confidence": 0.1514
     },
     {
       "sample_id": "RAW_000092",
@@ -1954,8 +178,8 @@
       "relative_path": "0/P10_0_991.jpg",
       "true_label": "0",
       "pred_label": "5",
-      "pred_confidence": 0.8341,
-      "true_confidence": 0.1458
+      "pred_confidence": 0.2208,
+      "true_confidence": 0.1809
     },
     {
       "sample_id": "RAW_000093",
@@ -1963,8 +187,17 @@
       "relative_path": "0/P10_0_992.jpg",
       "true_label": "0",
       "pred_label": "5",
-      "pred_confidence": 0.6165,
-      "true_confidence": 0.3164
+      "pred_confidence": 0.4311,
+      "true_confidence": 0.1701
+    },
+    {
+      "sample_id": "RAW_000094",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_993.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.3585,
+      "true_confidence": 0.2532
     },
     {
       "sample_id": "RAW_000096",
@@ -1972,161 +205,845 @@
       "relative_path": "0/P10_0_995.jpg",
       "true_label": "0",
       "pred_label": "5",
-      "pred_confidence": 0.6413,
-      "true_confidence": 0.3277
+      "pred_confidence": 0.2462,
+      "true_confidence": 0.2217
     },
     {
-      "sample_id": "RAW_001002",
+      "sample_id": "RAW_000097",
       "participant_id": "P10",
-      "relative_path": "1/P10_1_901.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.7069,
-      "true_confidence": 0.2888
+      "relative_path": "0/P10_0_996.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.3533,
+      "true_confidence": 0.3053
     },
     {
-      "sample_id": "RAW_001003",
+      "sample_id": "RAW_000098",
       "participant_id": "P10",
-      "relative_path": "1/P10_1_902.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.6369,
-      "true_confidence": 0.3554
+      "relative_path": "0/P10_0_997.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.3637,
+      "true_confidence": 0.2324
     },
     {
-      "sample_id": "RAW_001005",
+      "sample_id": "RAW_000099",
       "participant_id": "P10",
-      "relative_path": "1/P10_1_904.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.7536,
-      "true_confidence": 0.2414
+      "relative_path": "0/P10_0_998.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.4046,
+      "true_confidence": 0.3573
     },
     {
-      "sample_id": "RAW_001006",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_905.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.6091,
-      "true_confidence": 0.3767
+      "sample_id": "RAW_000901",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_801.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0526,
+      "true_confidence": 0.0398
     },
     {
-      "sample_id": "RAW_001007",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_906.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.5091,
-      "true_confidence": 0.4751
+      "sample_id": "RAW_000903",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_803.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0869,
+      "true_confidence": 0.0867
     },
     {
-      "sample_id": "RAW_001009",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_908.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.6416,
-      "true_confidence": 0.3482
+      "sample_id": "RAW_000904",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_804.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0758,
+      "true_confidence": 0.0549
     },
     {
-      "sample_id": "RAW_001010",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_909.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.5819,
-      "true_confidence": 0.4025
+      "sample_id": "RAW_000905",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_805.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0584,
+      "true_confidence": 0.055
     },
     {
-      "sample_id": "RAW_001012",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_911.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.7718,
-      "true_confidence": 0.22
+      "sample_id": "RAW_000906",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_806.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0897,
+      "true_confidence": 0.0447
     },
     {
-      "sample_id": "RAW_001013",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_912.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.7813,
-      "true_confidence": 0.2089
+      "sample_id": "RAW_000907",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_807.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0711,
+      "true_confidence": 0.039
     },
     {
-      "sample_id": "RAW_001014",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_913.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.5756,
-      "true_confidence": 0.4185
+      "sample_id": "RAW_000908",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_808.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0778,
+      "true_confidence": 0.0386
     },
     {
-      "sample_id": "RAW_001016",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_915.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.7753,
-      "true_confidence": 0.2158
+      "sample_id": "RAW_000909",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_809.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0757,
+      "true_confidence": 0.0593
     },
     {
-      "sample_id": "RAW_001017",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_916.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.7284,
-      "true_confidence": 0.2623
+      "sample_id": "RAW_000910",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_810.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0898,
+      "true_confidence": 0.0404
     },
     {
-      "sample_id": "RAW_001018",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_917.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.835,
-      "true_confidence": 0.1532
+      "sample_id": "RAW_000911",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_811.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0708,
+      "true_confidence": 0.0392
     },
     {
-      "sample_id": "RAW_001019",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_918.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.8948,
-      "true_confidence": 0.0972
+      "sample_id": "RAW_000912",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_812.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0541,
+      "true_confidence": 0.0373
     },
     {
-      "sample_id": "RAW_001020",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_919.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.8191,
-      "true_confidence": 0.1667
+      "sample_id": "RAW_000913",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_813.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0646,
+      "true_confidence": 0.0457
     },
     {
-      "sample_id": "RAW_001021",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_920.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.9321,
-      "true_confidence": 0.0624
+      "sample_id": "RAW_000914",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_814.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.081,
+      "true_confidence": 0.0463
     },
     {
-      "sample_id": "RAW_001022",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_921.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.882,
-      "true_confidence": 0.1098
+      "sample_id": "RAW_000915",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_815.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0926,
+      "true_confidence": 0.0512
+    },
+    {
+      "sample_id": "RAW_000916",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_816.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0754,
+      "true_confidence": 0.0386
+    },
+    {
+      "sample_id": "RAW_000917",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_817.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.093,
+      "true_confidence": 0.0478
+    },
+    {
+      "sample_id": "RAW_000918",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_818.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.065,
+      "true_confidence": 0.0376
+    },
+    {
+      "sample_id": "RAW_000919",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_819.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0923,
+      "true_confidence": 0.0486
+    },
+    {
+      "sample_id": "RAW_000920",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_820.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.1062,
+      "true_confidence": 0.0524
+    },
+    {
+      "sample_id": "RAW_000921",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_821.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0934,
+      "true_confidence": 0.0548
+    },
+    {
+      "sample_id": "RAW_000922",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_822.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0972,
+      "true_confidence": 0.0429
+    },
+    {
+      "sample_id": "RAW_000923",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_823.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0996,
+      "true_confidence": 0.0397
+    },
+    {
+      "sample_id": "RAW_000924",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_824.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0934,
+      "true_confidence": 0.0442
+    },
+    {
+      "sample_id": "RAW_000925",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_825.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0748,
+      "true_confidence": 0.0401
+    },
+    {
+      "sample_id": "RAW_000926",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_826.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0772,
+      "true_confidence": 0.0406
+    },
+    {
+      "sample_id": "RAW_000927",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_827.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0664,
+      "true_confidence": 0.0613
+    },
+    {
+      "sample_id": "RAW_000928",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_828.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0545,
+      "true_confidence": 0.0462
+    },
+    {
+      "sample_id": "RAW_000929",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_829.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0746,
+      "true_confidence": 0.0459
+    },
+    {
+      "sample_id": "RAW_000930",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_830.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0577,
+      "true_confidence": 0.0364
+    },
+    {
+      "sample_id": "RAW_000931",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_831.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0758,
+      "true_confidence": 0.0374
+    },
+    {
+      "sample_id": "RAW_000932",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_832.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0626,
+      "true_confidence": 0.0381
+    },
+    {
+      "sample_id": "RAW_000933",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_833.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0689,
+      "true_confidence": 0.046
+    },
+    {
+      "sample_id": "RAW_000934",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_834.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0631,
+      "true_confidence": 0.0393
+    },
+    {
+      "sample_id": "RAW_000935",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_835.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0966,
+      "true_confidence": 0.0494
+    },
+    {
+      "sample_id": "RAW_000936",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_836.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0639,
+      "true_confidence": 0.0421
+    },
+    {
+      "sample_id": "RAW_000937",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_837.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0828,
+      "true_confidence": 0.0446
+    },
+    {
+      "sample_id": "RAW_000938",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_838.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0739,
+      "true_confidence": 0.0471
+    },
+    {
+      "sample_id": "RAW_000939",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_839.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0813,
+      "true_confidence": 0.0445
+    },
+    {
+      "sample_id": "RAW_000940",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_840.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0607,
+      "true_confidence": 0.046
+    },
+    {
+      "sample_id": "RAW_000941",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_841.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0514,
+      "true_confidence": 0.0402
+    },
+    {
+      "sample_id": "RAW_000942",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_842.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0627,
+      "true_confidence": 0.0363
+    },
+    {
+      "sample_id": "RAW_000943",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_843.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0653,
+      "true_confidence": 0.0404
+    },
+    {
+      "sample_id": "RAW_000944",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_844.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0791,
+      "true_confidence": 0.0393
+    },
+    {
+      "sample_id": "RAW_000945",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_845.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0755,
+      "true_confidence": 0.0421
+    },
+    {
+      "sample_id": "RAW_000946",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_846.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0599,
+      "true_confidence": 0.0406
+    },
+    {
+      "sample_id": "RAW_000947",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_847.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0667,
+      "true_confidence": 0.0608
+    },
+    {
+      "sample_id": "RAW_000948",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_848.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.059,
+      "true_confidence": 0.0452
+    },
+    {
+      "sample_id": "RAW_000949",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_849.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0764,
+      "true_confidence": 0.039
+    },
+    {
+      "sample_id": "RAW_000951",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_851.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0659,
+      "true_confidence": 0.0446
+    },
+    {
+      "sample_id": "RAW_000952",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_852.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0469,
+      "true_confidence": 0.0418
+    },
+    {
+      "sample_id": "RAW_000953",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_853.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0888,
+      "true_confidence": 0.0431
+    },
+    {
+      "sample_id": "RAW_000954",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_854.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0777,
+      "true_confidence": 0.0387
+    },
+    {
+      "sample_id": "RAW_000955",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_855.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0682,
+      "true_confidence": 0.0444
+    },
+    {
+      "sample_id": "RAW_000956",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_856.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.085,
+      "true_confidence": 0.0443
+    },
+    {
+      "sample_id": "RAW_000957",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_857.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0716,
+      "true_confidence": 0.0414
+    },
+    {
+      "sample_id": "RAW_000958",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_858.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0894,
+      "true_confidence": 0.0436
+    },
+    {
+      "sample_id": "RAW_000959",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_859.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0894,
+      "true_confidence": 0.048
+    },
+    {
+      "sample_id": "RAW_000960",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_860.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0652,
+      "true_confidence": 0.0446
+    },
+    {
+      "sample_id": "RAW_000961",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_861.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.066,
+      "true_confidence": 0.0401
+    },
+    {
+      "sample_id": "RAW_000962",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_862.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0726,
+      "true_confidence": 0.0412
+    },
+    {
+      "sample_id": "RAW_000963",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_863.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0832,
+      "true_confidence": 0.0532
+    },
+    {
+      "sample_id": "RAW_000964",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_864.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0815,
+      "true_confidence": 0.0672
+    },
+    {
+      "sample_id": "RAW_000965",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_865.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0643,
+      "true_confidence": 0.0486
+    },
+    {
+      "sample_id": "RAW_000967",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_867.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0579,
+      "true_confidence": 0.0385
+    },
+    {
+      "sample_id": "RAW_000968",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_868.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0723,
+      "true_confidence": 0.0416
+    },
+    {
+      "sample_id": "RAW_000969",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_869.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0534,
+      "true_confidence": 0.0423
+    },
+    {
+      "sample_id": "RAW_000970",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_870.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0776,
+      "true_confidence": 0.0636
+    },
+    {
+      "sample_id": "RAW_000971",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_871.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0834,
+      "true_confidence": 0.0452
+    },
+    {
+      "sample_id": "RAW_000972",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_872.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0693,
+      "true_confidence": 0.0631
+    },
+    {
+      "sample_id": "RAW_000973",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_873.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0595,
+      "true_confidence": 0.0486
+    },
+    {
+      "sample_id": "RAW_000974",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_874.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0646,
+      "true_confidence": 0.0645
+    },
+    {
+      "sample_id": "RAW_000975",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_875.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.054,
+      "true_confidence": 0.0451
+    },
+    {
+      "sample_id": "RAW_000976",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_876.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0668,
+      "true_confidence": 0.0568
+    },
+    {
+      "sample_id": "RAW_000977",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_877.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0844,
+      "true_confidence": 0.0829
+    },
+    {
+      "sample_id": "RAW_000978",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_878.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0757,
+      "true_confidence": 0.0508
+    },
+    {
+      "sample_id": "RAW_000979",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_879.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0647,
+      "true_confidence": 0.0419
+    },
+    {
+      "sample_id": "RAW_000981",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_881.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0874,
+      "true_confidence": 0.0824
+    },
+    {
+      "sample_id": "RAW_000982",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_882.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0844,
+      "true_confidence": 0.0758
+    },
+    {
+      "sample_id": "RAW_000983",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_883.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0909,
+      "true_confidence": 0.0668
+    },
+    {
+      "sample_id": "RAW_000984",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_884.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0823,
+      "true_confidence": 0.0555
+    },
+    {
+      "sample_id": "RAW_000985",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_885.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0653,
+      "true_confidence": 0.0579
+    },
+    {
+      "sample_id": "RAW_000986",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_886.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0555,
+      "true_confidence": 0.0532
+    },
+    {
+      "sample_id": "RAW_000988",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_888.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0636,
+      "true_confidence": 0.0499
+    },
+    {
+      "sample_id": "RAW_000990",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_890.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0678,
+      "true_confidence": 0.0488
+    },
+    {
+      "sample_id": "RAW_000991",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_891.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0592,
+      "true_confidence": 0.0539
+    },
+    {
+      "sample_id": "RAW_000992",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_892.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0619,
+      "true_confidence": 0.0453
+    },
+    {
+      "sample_id": "RAW_000993",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_893.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0645,
+      "true_confidence": 0.0579
+    },
+    {
+      "sample_id": "RAW_000994",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_894.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0547,
+      "true_confidence": 0.0518
+    },
+    {
+      "sample_id": "RAW_000995",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_895.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0861,
+      "true_confidence": 0.0764
+    },
+    {
+      "sample_id": "RAW_000997",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_897.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0898,
+      "true_confidence": 0.0689
     },
     {
       "sample_id": "RAW_001023",
@@ -2134,251 +1051,8 @@
       "relative_path": "1/P10_1_922.jpg",
       "true_label": "1",
       "pred_label": "X",
-      "pred_confidence": 0.9387,
-      "true_confidence": 0.0568
-    },
-    {
-      "sample_id": "RAW_001024",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_923.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.8738,
-      "true_confidence": 0.1192
-    },
-    {
-      "sample_id": "RAW_001025",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_924.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.6063,
-      "true_confidence": 0.3866
-    },
-    {
-      "sample_id": "RAW_001026",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_925.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.8468,
-      "true_confidence": 0.143
-    },
-    {
-      "sample_id": "RAW_001027",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_926.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.8655,
-      "true_confidence": 0.1232
-    },
-    {
-      "sample_id": "RAW_001028",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_927.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.7725,
-      "true_confidence": 0.212
-    },
-    {
-      "sample_id": "RAW_001029",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_928.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.6056,
-      "true_confidence": 0.3751
-    },
-    {
-      "sample_id": "RAW_001030",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_929.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.8283,
-      "true_confidence": 0.1588
-    },
-    {
-      "sample_id": "RAW_001031",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_930.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.8568,
-      "true_confidence": 0.1294
-    },
-    {
-      "sample_id": "RAW_001032",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_931.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.808,
-      "true_confidence": 0.1756
-    },
-    {
-      "sample_id": "RAW_001034",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_933.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.6649,
-      "true_confidence": 0.3212
-    },
-    {
-      "sample_id": "RAW_001035",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_934.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.7183,
-      "true_confidence": 0.2667
-    },
-    {
-      "sample_id": "RAW_001036",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_935.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.717,
-      "true_confidence": 0.2743
-    },
-    {
-      "sample_id": "RAW_001037",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_936.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.5759,
-      "true_confidence": 0.4077
-    },
-    {
-      "sample_id": "RAW_001038",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_937.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.8447,
-      "true_confidence": 0.1465
-    },
-    {
-      "sample_id": "RAW_001040",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_939.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.7186,
-      "true_confidence": 0.2728
-    },
-    {
-      "sample_id": "RAW_001042",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_941.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.5228,
-      "true_confidence": 0.4622
-    },
-    {
-      "sample_id": "RAW_001047",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_946.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.6773,
-      "true_confidence": 0.3114
-    },
-    {
-      "sample_id": "RAW_001048",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_947.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.578,
-      "true_confidence": 0.4059
-    },
-    {
-      "sample_id": "RAW_001049",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_948.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.5797,
-      "true_confidence": 0.4073
-    },
-    {
-      "sample_id": "RAW_001050",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_949.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.6481,
-      "true_confidence": 0.3378
-    },
-    {
-      "sample_id": "RAW_001051",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_950.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.609,
-      "true_confidence": 0.3751
-    },
-    {
-      "sample_id": "RAW_001052",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_951.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.5887,
-      "true_confidence": 0.3872
-    },
-    {
-      "sample_id": "RAW_001055",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_954.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.7371,
-      "true_confidence": 0.242
-    },
-    {
-      "sample_id": "RAW_001058",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_957.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.6378,
-      "true_confidence": 0.3508
-    },
-    {
-      "sample_id": "RAW_001069",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_968.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.7608,
-      "true_confidence": 0.2304
-    },
-    {
-      "sample_id": "RAW_001080",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_979.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.7961,
-      "true_confidence": 0.1991
-    },
-    {
-      "sample_id": "RAW_001091",
-      "participant_id": "P10",
-      "relative_path": "1/P10_1_990.jpg",
-      "true_label": "1",
-      "pred_label": "X",
-      "pred_confidence": 0.6763,
-      "true_confidence": 0.3181
+      "pred_confidence": 0.3705,
+      "true_confidence": 0.3483
     },
     {
       "sample_id": "RAW_002001",
@@ -2386,8 +1060,8 @@
       "relative_path": "2/P10_2_1000.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9578,
-      "true_confidence": 0.0226
+      "pred_confidence": 0.5227,
+      "true_confidence": 0.2453
     },
     {
       "sample_id": "RAW_002002",
@@ -2395,8 +1069,8 @@
       "relative_path": "2/P10_2_901.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9884,
-      "true_confidence": 0.0039
+      "pred_confidence": 0.669,
+      "true_confidence": 0.1473
     },
     {
       "sample_id": "RAW_002003",
@@ -2404,8 +1078,8 @@
       "relative_path": "2/P10_2_902.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9963,
-      "true_confidence": 0.001
+      "pred_confidence": 0.7512,
+      "true_confidence": 0.1032
     },
     {
       "sample_id": "RAW_002004",
@@ -2413,8 +1087,8 @@
       "relative_path": "2/P10_2_903.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9314,
-      "true_confidence": 0.0412
+      "pred_confidence": 0.5359,
+      "true_confidence": 0.2511
     },
     {
       "sample_id": "RAW_002005",
@@ -2422,8 +1096,8 @@
       "relative_path": "2/P10_2_904.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9932,
-      "true_confidence": 0.0022
+      "pred_confidence": 0.7353,
+      "true_confidence": 0.1149
     },
     {
       "sample_id": "RAW_002006",
@@ -2431,8 +1105,8 @@
       "relative_path": "2/P10_2_905.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9921,
-      "true_confidence": 0.0019
+      "pred_confidence": 0.7241,
+      "true_confidence": 0.1055
     },
     {
       "sample_id": "RAW_002007",
@@ -2440,8 +1114,8 @@
       "relative_path": "2/P10_2_906.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9953,
-      "true_confidence": 0.001
+      "pred_confidence": 0.729,
+      "true_confidence": 0.1016
     },
     {
       "sample_id": "RAW_002009",
@@ -2449,8 +1123,8 @@
       "relative_path": "2/P10_2_908.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9951,
-      "true_confidence": 0.0016
+      "pred_confidence": 0.7595,
+      "true_confidence": 0.0995
     },
     {
       "sample_id": "RAW_002010",
@@ -2458,8 +1132,8 @@
       "relative_path": "2/P10_2_909.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.995,
-      "true_confidence": 0.0015
+      "pred_confidence": 0.6573,
+      "true_confidence": 0.1716
     },
     {
       "sample_id": "RAW_002011",
@@ -2467,8 +1141,8 @@
       "relative_path": "2/P10_2_910.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9958,
-      "true_confidence": 0.0011
+      "pred_confidence": 0.749,
+      "true_confidence": 0.1128
     },
     {
       "sample_id": "RAW_002012",
@@ -2476,8 +1150,8 @@
       "relative_path": "2/P10_2_911.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9967,
-      "true_confidence": 0.001
+      "pred_confidence": 0.8073,
+      "true_confidence": 0.0784
     },
     {
       "sample_id": "RAW_002013",
@@ -2485,8 +1159,8 @@
       "relative_path": "2/P10_2_912.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9927,
-      "true_confidence": 0.0033
+      "pred_confidence": 0.5809,
+      "true_confidence": 0.2408
     },
     {
       "sample_id": "RAW_002014",
@@ -2494,8 +1168,8 @@
       "relative_path": "2/P10_2_913.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9913,
-      "true_confidence": 0.0026
+      "pred_confidence": 0.6568,
+      "true_confidence": 0.143
     },
     {
       "sample_id": "RAW_002015",
@@ -2503,8 +1177,8 @@
       "relative_path": "2/P10_2_914.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9934,
-      "true_confidence": 0.002
+      "pred_confidence": 0.6626,
+      "true_confidence": 0.1738
     },
     {
       "sample_id": "RAW_002016",
@@ -2512,8 +1186,8 @@
       "relative_path": "2/P10_2_915.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9944,
-      "true_confidence": 0.0019
+      "pred_confidence": 0.6658,
+      "true_confidence": 0.1748
     },
     {
       "sample_id": "RAW_002017",
@@ -2521,8 +1195,8 @@
       "relative_path": "2/P10_2_916.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9949,
-      "true_confidence": 0.0019
+      "pred_confidence": 0.6484,
+      "true_confidence": 0.1816
     },
     {
       "sample_id": "RAW_002018",
@@ -2530,8 +1204,8 @@
       "relative_path": "2/P10_2_917.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9951,
-      "true_confidence": 0.0018
+      "pred_confidence": 0.6311,
+      "true_confidence": 0.1907
     },
     {
       "sample_id": "RAW_002019",
@@ -2539,8 +1213,8 @@
       "relative_path": "2/P10_2_918.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.99,
-      "true_confidence": 0.0031
+      "pred_confidence": 0.6181,
+      "true_confidence": 0.1966
     },
     {
       "sample_id": "RAW_002020",
@@ -2548,8 +1222,8 @@
       "relative_path": "2/P10_2_919.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9958,
-      "true_confidence": 0.001
+      "pred_confidence": 0.7082,
+      "true_confidence": 0.1348
     },
     {
       "sample_id": "RAW_002021",
@@ -2557,8 +1231,8 @@
       "relative_path": "2/P10_2_920.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9969,
-      "true_confidence": 0.0007
+      "pred_confidence": 0.7684,
+      "true_confidence": 0.0909
     },
     {
       "sample_id": "RAW_002022",
@@ -2566,8 +1240,8 @@
       "relative_path": "2/P10_2_921.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9923,
-      "true_confidence": 0.0025
+      "pred_confidence": 0.6405,
+      "true_confidence": 0.1814
     },
     {
       "sample_id": "RAW_002023",
@@ -2575,8 +1249,8 @@
       "relative_path": "2/P10_2_922.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9933,
-      "true_confidence": 0.0026
+      "pred_confidence": 0.6607,
+      "true_confidence": 0.1734
     },
     {
       "sample_id": "RAW_002024",
@@ -2584,8 +1258,8 @@
       "relative_path": "2/P10_2_923.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.992,
-      "true_confidence": 0.0042
+      "pred_confidence": 0.6637,
+      "true_confidence": 0.1895
     },
     {
       "sample_id": "RAW_002025",
@@ -2593,8 +1267,8 @@
       "relative_path": "2/P10_2_924.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9901,
-      "true_confidence": 0.0028
+      "pred_confidence": 0.6638,
+      "true_confidence": 0.1425
     },
     {
       "sample_id": "RAW_002026",
@@ -2602,8 +1276,8 @@
       "relative_path": "2/P10_2_925.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9934,
-      "true_confidence": 0.0022
+      "pred_confidence": 0.6259,
+      "true_confidence": 0.1931
     },
     {
       "sample_id": "RAW_002027",
@@ -2611,8 +1285,8 @@
       "relative_path": "2/P10_2_926.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9935,
-      "true_confidence": 0.0024
+      "pred_confidence": 0.6702,
+      "true_confidence": 0.1646
     },
     {
       "sample_id": "RAW_002028",
@@ -2620,8 +1294,8 @@
       "relative_path": "2/P10_2_927.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9959,
-      "true_confidence": 0.0015
+      "pred_confidence": 0.7576,
+      "true_confidence": 0.1105
     },
     {
       "sample_id": "RAW_002029",
@@ -2629,8 +1303,8 @@
       "relative_path": "2/P10_2_928.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9928,
-      "true_confidence": 0.0036
+      "pred_confidence": 0.6829,
+      "true_confidence": 0.1771
     },
     {
       "sample_id": "RAW_002030",
@@ -2638,8 +1312,8 @@
       "relative_path": "2/P10_2_929.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9927,
-      "true_confidence": 0.0034
+      "pred_confidence": 0.6481,
+      "true_confidence": 0.1968
     },
     {
       "sample_id": "RAW_002031",
@@ -2647,8 +1321,8 @@
       "relative_path": "2/P10_2_930.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9921,
-      "true_confidence": 0.0025
+      "pred_confidence": 0.6552,
+      "true_confidence": 0.1701
     },
     {
       "sample_id": "RAW_002032",
@@ -2656,8 +1330,8 @@
       "relative_path": "2/P10_2_931.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9933,
-      "true_confidence": 0.0028
+      "pred_confidence": 0.7172,
+      "true_confidence": 0.142
     },
     {
       "sample_id": "RAW_002033",
@@ -2665,8 +1339,8 @@
       "relative_path": "2/P10_2_932.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9888,
-      "true_confidence": 0.0036
+      "pred_confidence": 0.6762,
+      "true_confidence": 0.1577
     },
     {
       "sample_id": "RAW_002034",
@@ -2674,8 +1348,8 @@
       "relative_path": "2/P10_2_933.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.985,
-      "true_confidence": 0.0053
+      "pred_confidence": 0.6733,
+      "true_confidence": 0.1552
     },
     {
       "sample_id": "RAW_002035",
@@ -2683,8 +1357,8 @@
       "relative_path": "2/P10_2_934.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9897,
-      "true_confidence": 0.0044
+      "pred_confidence": 0.6754,
+      "true_confidence": 0.1647
     },
     {
       "sample_id": "RAW_002036",
@@ -2692,8 +1366,8 @@
       "relative_path": "2/P10_2_935.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9953,
-      "true_confidence": 0.0013
+      "pred_confidence": 0.7022,
+      "true_confidence": 0.1172
     },
     {
       "sample_id": "RAW_002037",
@@ -2701,8 +1375,8 @@
       "relative_path": "2/P10_2_936.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9916,
-      "true_confidence": 0.0027
+      "pred_confidence": 0.6924,
+      "true_confidence": 0.1438
     },
     {
       "sample_id": "RAW_002038",
@@ -2710,8 +1384,8 @@
       "relative_path": "2/P10_2_937.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9899,
-      "true_confidence": 0.0038
+      "pred_confidence": 0.6459,
+      "true_confidence": 0.18
     },
     {
       "sample_id": "RAW_002039",
@@ -2719,8 +1393,8 @@
       "relative_path": "2/P10_2_938.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9862,
-      "true_confidence": 0.0056
+      "pred_confidence": 0.6494,
+      "true_confidence": 0.1685
     },
     {
       "sample_id": "RAW_002040",
@@ -2728,8 +1402,8 @@
       "relative_path": "2/P10_2_939.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9922,
-      "true_confidence": 0.0023
+      "pred_confidence": 0.7191,
+      "true_confidence": 0.1206
     },
     {
       "sample_id": "RAW_002041",
@@ -2737,8 +1411,8 @@
       "relative_path": "2/P10_2_940.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9828,
-      "true_confidence": 0.0068
+      "pred_confidence": 0.6185,
+      "true_confidence": 0.1913
     },
     {
       "sample_id": "RAW_002042",
@@ -2746,8 +1420,8 @@
       "relative_path": "2/P10_2_941.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9784,
-      "true_confidence": 0.0095
+      "pred_confidence": 0.6603,
+      "true_confidence": 0.1712
     },
     {
       "sample_id": "RAW_002043",
@@ -2755,8 +1429,8 @@
       "relative_path": "2/P10_2_942.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9831,
-      "true_confidence": 0.0076
+      "pred_confidence": 0.6502,
+      "true_confidence": 0.1852
     },
     {
       "sample_id": "RAW_002044",
@@ -2764,8 +1438,8 @@
       "relative_path": "2/P10_2_943.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9883,
-      "true_confidence": 0.0072
+      "pred_confidence": 0.7332,
+      "true_confidence": 0.1378
     },
     {
       "sample_id": "RAW_002045",
@@ -2773,8 +1447,8 @@
       "relative_path": "2/P10_2_944.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9909,
-      "true_confidence": 0.0027
+      "pred_confidence": 0.701,
+      "true_confidence": 0.1262
     },
     {
       "sample_id": "RAW_002046",
@@ -2782,8 +1456,8 @@
       "relative_path": "2/P10_2_945.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9892,
-      "true_confidence": 0.0041
+      "pred_confidence": 0.6749,
+      "true_confidence": 0.1578
     },
     {
       "sample_id": "RAW_002047",
@@ -2791,8 +1465,8 @@
       "relative_path": "2/P10_2_946.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9947,
-      "true_confidence": 0.0019
+      "pred_confidence": 0.6879,
+      "true_confidence": 0.1385
     },
     {
       "sample_id": "RAW_002048",
@@ -2800,8 +1474,8 @@
       "relative_path": "2/P10_2_947.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9941,
-      "true_confidence": 0.0023
+      "pred_confidence": 0.7175,
+      "true_confidence": 0.1367
     },
     {
       "sample_id": "RAW_002049",
@@ -2809,8 +1483,8 @@
       "relative_path": "2/P10_2_948.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9915,
-      "true_confidence": 0.003
+      "pred_confidence": 0.6897,
+      "true_confidence": 0.1464
     },
     {
       "sample_id": "RAW_002050",
@@ -2818,8 +1492,8 @@
       "relative_path": "2/P10_2_949.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9742,
-      "true_confidence": 0.0129
+      "pred_confidence": 0.7265,
+      "true_confidence": 0.1327
     },
     {
       "sample_id": "RAW_002051",
@@ -2827,8 +1501,8 @@
       "relative_path": "2/P10_2_950.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9857,
-      "true_confidence": 0.0066
+      "pred_confidence": 0.6768,
+      "true_confidence": 0.1633
     },
     {
       "sample_id": "RAW_002052",
@@ -2836,8 +1510,8 @@
       "relative_path": "2/P10_2_951.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9889,
-      "true_confidence": 0.0063
+      "pred_confidence": 0.6641,
+      "true_confidence": 0.1776
     },
     {
       "sample_id": "RAW_002053",
@@ -2845,8 +1519,8 @@
       "relative_path": "2/P10_2_952.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9838,
-      "true_confidence": 0.0066
+      "pred_confidence": 0.7266,
+      "true_confidence": 0.1227
     },
     {
       "sample_id": "RAW_002054",
@@ -2854,8 +1528,8 @@
       "relative_path": "2/P10_2_953.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9759,
-      "true_confidence": 0.0105
+      "pred_confidence": 0.6396,
+      "true_confidence": 0.1909
     },
     {
       "sample_id": "RAW_002055",
@@ -2863,8 +1537,8 @@
       "relative_path": "2/P10_2_954.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.965,
-      "true_confidence": 0.0187
+      "pred_confidence": 0.6284,
+      "true_confidence": 0.2086
     },
     {
       "sample_id": "RAW_002056",
@@ -2872,8 +1546,8 @@
       "relative_path": "2/P10_2_955.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9877,
-      "true_confidence": 0.0061
+      "pred_confidence": 0.6625,
+      "true_confidence": 0.1726
     },
     {
       "sample_id": "RAW_002057",
@@ -2881,8 +1555,8 @@
       "relative_path": "2/P10_2_956.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9892,
-      "true_confidence": 0.0037
+      "pred_confidence": 0.6771,
+      "true_confidence": 0.1526
     },
     {
       "sample_id": "RAW_002058",
@@ -2890,8 +1564,8 @@
       "relative_path": "2/P10_2_957.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9946,
-      "true_confidence": 0.0013
+      "pred_confidence": 0.6358,
+      "true_confidence": 0.1524
     },
     {
       "sample_id": "RAW_002059",
@@ -2899,8 +1573,8 @@
       "relative_path": "2/P10_2_958.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9737,
-      "true_confidence": 0.017
+      "pred_confidence": 0.6363,
+      "true_confidence": 0.2004
     },
     {
       "sample_id": "RAW_002060",
@@ -2908,8 +1582,8 @@
       "relative_path": "2/P10_2_959.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9719,
-      "true_confidence": 0.0077
+      "pred_confidence": 0.6614,
+      "true_confidence": 0.1397
     },
     {
       "sample_id": "RAW_002061",
@@ -2917,8 +1591,8 @@
       "relative_path": "2/P10_2_960.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9664,
-      "true_confidence": 0.0098
+      "pred_confidence": 0.6741,
+      "true_confidence": 0.1396
     },
     {
       "sample_id": "RAW_002062",
@@ -2926,8 +1600,8 @@
       "relative_path": "2/P10_2_961.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9801,
-      "true_confidence": 0.0083
+      "pred_confidence": 0.6612,
+      "true_confidence": 0.1548
     },
     {
       "sample_id": "RAW_002063",
@@ -2935,8 +1609,8 @@
       "relative_path": "2/P10_2_962.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9715,
-      "true_confidence": 0.0149
+      "pred_confidence": 0.6405,
+      "true_confidence": 0.1763
     },
     {
       "sample_id": "RAW_002064",
@@ -2944,8 +1618,8 @@
       "relative_path": "2/P10_2_963.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9686,
-      "true_confidence": 0.0162
+      "pred_confidence": 0.6446,
+      "true_confidence": 0.1704
     },
     {
       "sample_id": "RAW_002065",
@@ -2953,8 +1627,8 @@
       "relative_path": "2/P10_2_964.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9693,
-      "true_confidence": 0.0238
+      "pred_confidence": 0.6014,
+      "true_confidence": 0.235
     },
     {
       "sample_id": "RAW_002066",
@@ -2962,8 +1636,8 @@
       "relative_path": "2/P10_2_965.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9737,
-      "true_confidence": 0.0186
+      "pred_confidence": 0.6088,
+      "true_confidence": 0.2162
     },
     {
       "sample_id": "RAW_002067",
@@ -2971,8 +1645,8 @@
       "relative_path": "2/P10_2_966.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9716,
-      "true_confidence": 0.0131
+      "pred_confidence": 0.5769,
+      "true_confidence": 0.2122
     },
     {
       "sample_id": "RAW_002068",
@@ -2980,8 +1654,8 @@
       "relative_path": "2/P10_2_967.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9711,
-      "true_confidence": 0.0164
+      "pred_confidence": 0.6413,
+      "true_confidence": 0.1862
     },
     {
       "sample_id": "RAW_002069",
@@ -2989,8 +1663,8 @@
       "relative_path": "2/P10_2_968.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.993,
-      "true_confidence": 0.0019
+      "pred_confidence": 0.6449,
+      "true_confidence": 0.1557
     },
     {
       "sample_id": "RAW_002070",
@@ -2998,8 +1672,8 @@
       "relative_path": "2/P10_2_969.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9679,
-      "true_confidence": 0.0134
+      "pred_confidence": 0.6083,
+      "true_confidence": 0.1943
     },
     {
       "sample_id": "RAW_002071",
@@ -3007,8 +1681,8 @@
       "relative_path": "2/P10_2_970.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9696,
-      "true_confidence": 0.0156
+      "pred_confidence": 0.6413,
+      "true_confidence": 0.1788
     },
     {
       "sample_id": "RAW_002072",
@@ -3016,8 +1690,8 @@
       "relative_path": "2/P10_2_971.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9311,
-      "true_confidence": 0.033
+      "pred_confidence": 0.4976,
+      "true_confidence": 0.287
     },
     {
       "sample_id": "RAW_002073",
@@ -3025,8 +1699,8 @@
       "relative_path": "2/P10_2_972.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9353,
-      "true_confidence": 0.036
+      "pred_confidence": 0.5014,
+      "true_confidence": 0.2858
     },
     {
       "sample_id": "RAW_002074",
@@ -3034,8 +1708,8 @@
       "relative_path": "2/P10_2_973.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9489,
-      "true_confidence": 0.0234
+      "pred_confidence": 0.5366,
+      "true_confidence": 0.2505
     },
     {
       "sample_id": "RAW_002075",
@@ -3043,8 +1717,8 @@
       "relative_path": "2/P10_2_974.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9601,
-      "true_confidence": 0.0152
+      "pred_confidence": 0.6588,
+      "true_confidence": 0.1528
     },
     {
       "sample_id": "RAW_002076",
@@ -3052,8 +1726,8 @@
       "relative_path": "2/P10_2_975.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.959,
-      "true_confidence": 0.0193
+      "pred_confidence": 0.6201,
+      "true_confidence": 0.1918
     },
     {
       "sample_id": "RAW_002077",
@@ -3061,8 +1735,8 @@
       "relative_path": "2/P10_2_976.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9798,
-      "true_confidence": 0.0099
+      "pred_confidence": 0.6653,
+      "true_confidence": 0.1563
     },
     {
       "sample_id": "RAW_002078",
@@ -3070,8 +1744,8 @@
       "relative_path": "2/P10_2_977.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9528,
-      "true_confidence": 0.026
+      "pred_confidence": 0.5011,
+      "true_confidence": 0.2875
     },
     {
       "sample_id": "RAW_002079",
@@ -3079,8 +1753,8 @@
       "relative_path": "2/P10_2_978.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9572,
-      "true_confidence": 0.0202
+      "pred_confidence": 0.6166,
+      "true_confidence": 0.1908
     },
     {
       "sample_id": "RAW_002080",
@@ -3088,8 +1762,8 @@
       "relative_path": "2/P10_2_979.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9897,
-      "true_confidence": 0.0042
+      "pred_confidence": 0.6089,
+      "true_confidence": 0.194
     },
     {
       "sample_id": "RAW_002081",
@@ -3097,8 +1771,8 @@
       "relative_path": "2/P10_2_980.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9514,
-      "true_confidence": 0.0213
+      "pred_confidence": 0.5849,
+      "true_confidence": 0.2081
     },
     {
       "sample_id": "RAW_002082",
@@ -3106,8 +1780,8 @@
       "relative_path": "2/P10_2_981.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9392,
-      "true_confidence": 0.0293
+      "pred_confidence": 0.5762,
+      "true_confidence": 0.2201
     },
     {
       "sample_id": "RAW_002083",
@@ -3115,8 +1789,8 @@
       "relative_path": "2/P10_2_982.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9406,
-      "true_confidence": 0.0336
+      "pred_confidence": 0.5032,
+      "true_confidence": 0.2764
     },
     {
       "sample_id": "RAW_002084",
@@ -3124,8 +1798,1649 @@
       "relative_path": "2/P10_2_983.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9417,
-      "true_confidence": 0.0253
+      "pred_confidence": 0.4858,
+      "true_confidence": 0.2545
+    }
+  ],
+  "total_errors_test_mirrored": 592,
+  "samples_mirrored": [
+    {
+      "sample_id": "RAW_000010",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_909.jpg",
+      "true_label": "0",
+      "pred_label": "C",
+      "pred_confidence": 0.3501,
+      "true_confidence": 0.1291
+    },
+    {
+      "sample_id": "RAW_000013",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_912.jpg",
+      "true_label": "0",
+      "pred_label": "C",
+      "pred_confidence": 0.3545,
+      "true_confidence": 0.2789
+    },
+    {
+      "sample_id": "RAW_000018",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_917.jpg",
+      "true_label": "0",
+      "pred_label": "C",
+      "pred_confidence": 0.2955,
+      "true_confidence": 0.2383
+    },
+    {
+      "sample_id": "RAW_000048",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_947.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.3332,
+      "true_confidence": 0.1058
+    },
+    {
+      "sample_id": "RAW_000093",
+      "participant_id": "P10",
+      "relative_path": "0/P10_0_992.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.2806,
+      "true_confidence": 0.2732
+    },
+    {
+      "sample_id": "RAW_000901",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_801.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0535,
+      "true_confidence": 0.04
+    },
+    {
+      "sample_id": "RAW_000903",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_803.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0897,
+      "true_confidence": 0.0706
+    },
+    {
+      "sample_id": "RAW_000904",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_804.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0799,
+      "true_confidence": 0.0477
+    },
+    {
+      "sample_id": "RAW_000905",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_805.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0613,
+      "true_confidence": 0.0562
+    },
+    {
+      "sample_id": "RAW_000906",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_806.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0858,
+      "true_confidence": 0.0399
+    },
+    {
+      "sample_id": "RAW_000907",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_807.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0776,
+      "true_confidence": 0.0362
+    },
+    {
+      "sample_id": "RAW_000908",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_808.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0796,
+      "true_confidence": 0.0352
+    },
+    {
+      "sample_id": "RAW_000909",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_809.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0813,
+      "true_confidence": 0.0524
+    },
+    {
+      "sample_id": "RAW_000910",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_810.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0833,
+      "true_confidence": 0.0363
+    },
+    {
+      "sample_id": "RAW_000911",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_811.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0801,
+      "true_confidence": 0.0381
+    },
+    {
+      "sample_id": "RAW_000912",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_812.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0556,
+      "true_confidence": 0.0347
+    },
+    {
+      "sample_id": "RAW_000913",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_813.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0712,
+      "true_confidence": 0.0426
+    },
+    {
+      "sample_id": "RAW_000914",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_814.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0864,
+      "true_confidence": 0.0433
+    },
+    {
+      "sample_id": "RAW_000915",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_815.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0926,
+      "true_confidence": 0.0434
+    },
+    {
+      "sample_id": "RAW_000916",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_816.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0841,
+      "true_confidence": 0.0374
+    },
+    {
+      "sample_id": "RAW_000917",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_817.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0936,
+      "true_confidence": 0.0443
+    },
+    {
+      "sample_id": "RAW_000918",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_818.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0745,
+      "true_confidence": 0.0362
+    },
+    {
+      "sample_id": "RAW_000919",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_819.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0927,
+      "true_confidence": 0.0434
+    },
+    {
+      "sample_id": "RAW_000920",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_820.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.1034,
+      "true_confidence": 0.045
+    },
+    {
+      "sample_id": "RAW_000921",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_821.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0957,
+      "true_confidence": 0.0465
+    },
+    {
+      "sample_id": "RAW_000922",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_822.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0876,
+      "true_confidence": 0.0374
+    },
+    {
+      "sample_id": "RAW_000923",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_823.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0925,
+      "true_confidence": 0.0365
+    },
+    {
+      "sample_id": "RAW_000924",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_824.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0899,
+      "true_confidence": 0.0403
+    },
+    {
+      "sample_id": "RAW_000925",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_825.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0788,
+      "true_confidence": 0.0384
+    },
+    {
+      "sample_id": "RAW_000926",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_826.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0796,
+      "true_confidence": 0.0372
+    },
+    {
+      "sample_id": "RAW_000927",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_827.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0705,
+      "true_confidence": 0.0577
+    },
+    {
+      "sample_id": "RAW_000928",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_828.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0558,
+      "true_confidence": 0.0443
+    },
+    {
+      "sample_id": "RAW_000929",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_829.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.078,
+      "true_confidence": 0.0422
+    },
+    {
+      "sample_id": "RAW_000930",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_830.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.061,
+      "true_confidence": 0.035
+    },
+    {
+      "sample_id": "RAW_000931",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_831.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.082,
+      "true_confidence": 0.0357
+    },
+    {
+      "sample_id": "RAW_000932",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_832.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0684,
+      "true_confidence": 0.0362
+    },
+    {
+      "sample_id": "RAW_000933",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_833.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0764,
+      "true_confidence": 0.0447
+    },
+    {
+      "sample_id": "RAW_000934",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_834.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0668,
+      "true_confidence": 0.0374
+    },
+    {
+      "sample_id": "RAW_000935",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_835.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.095,
+      "true_confidence": 0.0429
+    },
+    {
+      "sample_id": "RAW_000936",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_836.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0692,
+      "true_confidence": 0.0404
+    },
+    {
+      "sample_id": "RAW_000937",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_837.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0859,
+      "true_confidence": 0.043
+    },
+    {
+      "sample_id": "RAW_000938",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_838.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.08,
+      "true_confidence": 0.045
+    },
+    {
+      "sample_id": "RAW_000939",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_839.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0858,
+      "true_confidence": 0.0424
+    },
+    {
+      "sample_id": "RAW_000940",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_840.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0655,
+      "true_confidence": 0.0423
+    },
+    {
+      "sample_id": "RAW_000941",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_841.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0508,
+      "true_confidence": 0.037
+    },
+    {
+      "sample_id": "RAW_000942",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_842.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.07,
+      "true_confidence": 0.0346
+    },
+    {
+      "sample_id": "RAW_000943",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_843.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0732,
+      "true_confidence": 0.0378
+    },
+    {
+      "sample_id": "RAW_000944",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_844.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0795,
+      "true_confidence": 0.0363
+    },
+    {
+      "sample_id": "RAW_000945",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_845.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0818,
+      "true_confidence": 0.0404
+    },
+    {
+      "sample_id": "RAW_000946",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_846.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0644,
+      "true_confidence": 0.0383
+    },
+    {
+      "sample_id": "RAW_000947",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_847.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0715,
+      "true_confidence": 0.0591
+    },
+    {
+      "sample_id": "RAW_000948",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_848.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.063,
+      "true_confidence": 0.0409
+    },
+    {
+      "sample_id": "RAW_000949",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_849.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.082,
+      "true_confidence": 0.0361
+    },
+    {
+      "sample_id": "RAW_000951",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_851.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0715,
+      "true_confidence": 0.0413
+    },
+    {
+      "sample_id": "RAW_000953",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_853.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0864,
+      "true_confidence": 0.039
+    },
+    {
+      "sample_id": "RAW_000954",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_854.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0827,
+      "true_confidence": 0.0366
+    },
+    {
+      "sample_id": "RAW_000955",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_855.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0743,
+      "true_confidence": 0.0416
+    },
+    {
+      "sample_id": "RAW_000956",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_856.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0842,
+      "true_confidence": 0.0398
+    },
+    {
+      "sample_id": "RAW_000957",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_857.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0774,
+      "true_confidence": 0.04
+    },
+    {
+      "sample_id": "RAW_000958",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_858.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0897,
+      "true_confidence": 0.04
+    },
+    {
+      "sample_id": "RAW_000959",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_859.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0902,
+      "true_confidence": 0.0437
+    },
+    {
+      "sample_id": "RAW_000960",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_860.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0689,
+      "true_confidence": 0.0407
+    },
+    {
+      "sample_id": "RAW_000961",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_861.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0722,
+      "true_confidence": 0.0373
+    },
+    {
+      "sample_id": "RAW_000962",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_862.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0777,
+      "true_confidence": 0.0387
+    },
+    {
+      "sample_id": "RAW_000963",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_863.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0852,
+      "true_confidence": 0.046
+    },
+    {
+      "sample_id": "RAW_000964",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_864.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.087,
+      "true_confidence": 0.0581
+    },
+    {
+      "sample_id": "RAW_000965",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_865.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0689,
+      "true_confidence": 0.0482
+    },
+    {
+      "sample_id": "RAW_000967",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_867.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0598,
+      "true_confidence": 0.0364
+    },
+    {
+      "sample_id": "RAW_000968",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_868.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0774,
+      "true_confidence": 0.0384
+    },
+    {
+      "sample_id": "RAW_000969",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_869.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0549,
+      "true_confidence": 0.0384
+    },
+    {
+      "sample_id": "RAW_000970",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_870.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0807,
+      "true_confidence": 0.0581
+    },
+    {
+      "sample_id": "RAW_000971",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_871.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.078,
+      "true_confidence": 0.0392
+    },
+    {
+      "sample_id": "RAW_000972",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_872.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0739,
+      "true_confidence": 0.0516
+    },
+    {
+      "sample_id": "RAW_000973",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_873.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0616,
+      "true_confidence": 0.042
+    },
+    {
+      "sample_id": "RAW_000974",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_874.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0703,
+      "true_confidence": 0.0532
+    },
+    {
+      "sample_id": "RAW_000975",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_875.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0556,
+      "true_confidence": 0.0413
+    },
+    {
+      "sample_id": "RAW_000976",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_876.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0726,
+      "true_confidence": 0.054
+    },
+    {
+      "sample_id": "RAW_000977",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_877.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0869,
+      "true_confidence": 0.0634
+    },
+    {
+      "sample_id": "RAW_000978",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_878.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0741,
+      "true_confidence": 0.0425
+    },
+    {
+      "sample_id": "RAW_000979",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_879.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0703,
+      "true_confidence": 0.0388
+    },
+    {
+      "sample_id": "RAW_000981",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_881.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0904,
+      "true_confidence": 0.0656
+    },
+    {
+      "sample_id": "RAW_000982",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_882.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0904,
+      "true_confidence": 0.0664
+    },
+    {
+      "sample_id": "RAW_000983",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_883.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.095,
+      "true_confidence": 0.0554
+    },
+    {
+      "sample_id": "RAW_000984",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_884.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0829,
+      "true_confidence": 0.0484
+    },
+    {
+      "sample_id": "RAW_000985",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_885.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0716,
+      "true_confidence": 0.0547
+    },
+    {
+      "sample_id": "RAW_000986",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_886.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0582,
+      "true_confidence": 0.0527
+    },
+    {
+      "sample_id": "RAW_000988",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_888.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0673,
+      "true_confidence": 0.0442
+    },
+    {
+      "sample_id": "RAW_000989",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_889.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0776,
+      "true_confidence": 0.0609
+    },
+    {
+      "sample_id": "RAW_000990",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_890.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0756,
+      "true_confidence": 0.0457
+    },
+    {
+      "sample_id": "RAW_000991",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_891.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0631,
+      "true_confidence": 0.0505
+    },
+    {
+      "sample_id": "RAW_000992",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_892.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.065,
+      "true_confidence": 0.0415
+    },
+    {
+      "sample_id": "RAW_000993",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_893.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0697,
+      "true_confidence": 0.0512
+    },
+    {
+      "sample_id": "RAW_000994",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_894.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0565,
+      "true_confidence": 0.0551
+    },
+    {
+      "sample_id": "RAW_000995",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_895.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0864,
+      "true_confidence": 0.0589
+    },
+    {
+      "sample_id": "RAW_000996",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_896.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0867,
+      "true_confidence": 0.0778
+    },
+    {
+      "sample_id": "RAW_000997",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_897.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0861,
+      "true_confidence": 0.0562
+    },
+    {
+      "sample_id": "RAW_000999",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_899.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0893,
+      "true_confidence": 0.0854
+    },
+    {
+      "sample_id": "RAW_001000",
+      "participant_id": "P9",
+      "relative_path": "0/P9_0_900.jpg",
+      "true_label": "0",
+      "pred_label": "5",
+      "pred_confidence": 0.0928,
+      "true_confidence": 0.0771
+    },
+    {
+      "sample_id": "RAW_001023",
+      "participant_id": "P10",
+      "relative_path": "1/P10_1_922.jpg",
+      "true_label": "1",
+      "pred_label": "X",
+      "pred_confidence": 0.3918,
+      "true_confidence": 0.3598
+    },
+    {
+      "sample_id": "RAW_002001",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_1000.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7189,
+      "true_confidence": 0.1286
+    },
+    {
+      "sample_id": "RAW_002002",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_901.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8147,
+      "true_confidence": 0.0686
+    },
+    {
+      "sample_id": "RAW_002003",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_902.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.863,
+      "true_confidence": 0.0458
+    },
+    {
+      "sample_id": "RAW_002004",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_903.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7155,
+      "true_confidence": 0.139
+    },
+    {
+      "sample_id": "RAW_002005",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_904.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8537,
+      "true_confidence": 0.0529
+    },
+    {
+      "sample_id": "RAW_002006",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_905.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8584,
+      "true_confidence": 0.0444
+    },
+    {
+      "sample_id": "RAW_002007",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_906.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.852,
+      "true_confidence": 0.0463
+    },
+    {
+      "sample_id": "RAW_002009",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_908.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8674,
+      "true_confidence": 0.0449
+    },
+    {
+      "sample_id": "RAW_002010",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_909.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8229,
+      "true_confidence": 0.0725
+    },
+    {
+      "sample_id": "RAW_002011",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_910.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8671,
+      "true_confidence": 0.0474
+    },
+    {
+      "sample_id": "RAW_002012",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_911.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8913,
+      "true_confidence": 0.0347
+    },
+    {
+      "sample_id": "RAW_002013",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_912.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7703,
+      "true_confidence": 0.1105
+    },
+    {
+      "sample_id": "RAW_002014",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_913.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8093,
+      "true_confidence": 0.0664
+    },
+    {
+      "sample_id": "RAW_002015",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_914.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8177,
+      "true_confidence": 0.0774
+    },
+    {
+      "sample_id": "RAW_002016",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_915.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8185,
+      "true_confidence": 0.0791
+    },
+    {
+      "sample_id": "RAW_002017",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_916.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8062,
+      "true_confidence": 0.0845
+    },
+    {
+      "sample_id": "RAW_002018",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_917.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7961,
+      "true_confidence": 0.0889
+    },
+    {
+      "sample_id": "RAW_002019",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_918.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7748,
+      "true_confidence": 0.0982
+    },
+    {
+      "sample_id": "RAW_002020",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_919.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8387,
+      "true_confidence": 0.0602
+    },
+    {
+      "sample_id": "RAW_002021",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_920.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8696,
+      "true_confidence": 0.042
+    },
+    {
+      "sample_id": "RAW_002022",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_921.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8,
+      "true_confidence": 0.0855
+    },
+    {
+      "sample_id": "RAW_002023",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_922.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8157,
+      "true_confidence": 0.0788
+    },
+    {
+      "sample_id": "RAW_002024",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_923.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8029,
+      "true_confidence": 0.0954
+    },
+    {
+      "sample_id": "RAW_002025",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_924.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8091,
+      "true_confidence": 0.0682
+    },
+    {
+      "sample_id": "RAW_002026",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_925.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.786,
+      "true_confidence": 0.0944
+    },
+    {
+      "sample_id": "RAW_002027",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_926.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8209,
+      "true_confidence": 0.0734
+    },
+    {
+      "sample_id": "RAW_002028",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_927.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8622,
+      "true_confidence": 0.0511
+    },
+    {
+      "sample_id": "RAW_002029",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_928.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8174,
+      "true_confidence": 0.0875
+    },
+    {
+      "sample_id": "RAW_002030",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_929.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8052,
+      "true_confidence": 0.0915
+    },
+    {
+      "sample_id": "RAW_002031",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_930.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8196,
+      "true_confidence": 0.0716
+    },
+    {
+      "sample_id": "RAW_002032",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_931.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8471,
+      "true_confidence": 0.0623
+    },
+    {
+      "sample_id": "RAW_002033",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_932.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8266,
+      "true_confidence": 0.0683
+    },
+    {
+      "sample_id": "RAW_002034",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_933.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8281,
+      "true_confidence": 0.0649
+    },
+    {
+      "sample_id": "RAW_002035",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_934.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8302,
+      "true_confidence": 0.0688
+    },
+    {
+      "sample_id": "RAW_002036",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_935.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8303,
+      "true_confidence": 0.0568
+    },
+    {
+      "sample_id": "RAW_002037",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_936.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8384,
+      "true_confidence": 0.0611
+    },
+    {
+      "sample_id": "RAW_002038",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_937.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8116,
+      "true_confidence": 0.0793
+    },
+    {
+      "sample_id": "RAW_002039",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_938.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8188,
+      "true_confidence": 0.0709
+    },
+    {
+      "sample_id": "RAW_002040",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_939.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8476,
+      "true_confidence": 0.0534
+    },
+    {
+      "sample_id": "RAW_002041",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_940.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7902,
+      "true_confidence": 0.0879
+    },
+    {
+      "sample_id": "RAW_002042",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_941.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8179,
+      "true_confidence": 0.0763
+    },
+    {
+      "sample_id": "RAW_002043",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_942.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.809,
+      "true_confidence": 0.0832
+    },
+    {
+      "sample_id": "RAW_002044",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_943.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.855,
+      "true_confidence": 0.0622
+    },
+    {
+      "sample_id": "RAW_002045",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_944.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8416,
+      "true_confidence": 0.0553
+    },
+    {
+      "sample_id": "RAW_002046",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_945.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8237,
+      "true_confidence": 0.0707
+    },
+    {
+      "sample_id": "RAW_002047",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_946.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8241,
+      "true_confidence": 0.066
+    },
+    {
+      "sample_id": "RAW_002048",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_947.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8494,
+      "true_confidence": 0.0586
+    },
+    {
+      "sample_id": "RAW_002049",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_948.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8362,
+      "true_confidence": 0.0628
+    },
+    {
+      "sample_id": "RAW_002050",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_949.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8547,
+      "true_confidence": 0.0582
+    },
+    {
+      "sample_id": "RAW_002051",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_950.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8316,
+      "true_confidence": 0.0688
+    },
+    {
+      "sample_id": "RAW_002052",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_951.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8123,
+      "true_confidence": 0.0847
+    },
+    {
+      "sample_id": "RAW_002053",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_952.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8544,
+      "true_confidence": 0.0531
+    },
+    {
+      "sample_id": "RAW_002054",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_953.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.803,
+      "true_confidence": 0.0875
+    },
+    {
+      "sample_id": "RAW_002055",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_954.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7886,
+      "true_confidence": 0.1005
+    },
+    {
+      "sample_id": "RAW_002056",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_955.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8203,
+      "true_confidence": 0.0759
+    },
+    {
+      "sample_id": "RAW_002057",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_956.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8235,
+      "true_confidence": 0.0687
+    },
+    {
+      "sample_id": "RAW_002058",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_957.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7854,
+      "true_confidence": 0.0788
+    },
+    {
+      "sample_id": "RAW_002059",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_958.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8,
+      "true_confidence": 0.0934
+    },
+    {
+      "sample_id": "RAW_002060",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_959.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8211,
+      "true_confidence": 0.0619
+    },
+    {
+      "sample_id": "RAW_002061",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_960.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8243,
+      "true_confidence": 0.0623
+    },
+    {
+      "sample_id": "RAW_002062",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_961.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8201,
+      "true_confidence": 0.0679
+    },
+    {
+      "sample_id": "RAW_002063",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_962.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7928,
+      "true_confidence": 0.0885
+    },
+    {
+      "sample_id": "RAW_002064",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_963.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8013,
+      "true_confidence": 0.082
+    },
+    {
+      "sample_id": "RAW_002065",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_964.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7648,
+      "true_confidence": 0.1234
+    },
+    {
+      "sample_id": "RAW_002066",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_965.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7747,
+      "true_confidence": 0.1092
+    },
+    {
+      "sample_id": "RAW_002067",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_966.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7499,
+      "true_confidence": 0.1085
+    },
+    {
+      "sample_id": "RAW_002068",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_967.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7923,
+      "true_confidence": 0.0926
+    },
+    {
+      "sample_id": "RAW_002069",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_968.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7941,
+      "true_confidence": 0.0778
+    },
+    {
+      "sample_id": "RAW_002070",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_969.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7915,
+      "true_confidence": 0.0858
+    },
+    {
+      "sample_id": "RAW_002071",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_970.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8097,
+      "true_confidence": 0.0801
+    },
+    {
+      "sample_id": "RAW_002072",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_971.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7034,
+      "true_confidence": 0.1448
+    },
+    {
+      "sample_id": "RAW_002073",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_972.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.695,
+      "true_confidence": 0.1549
+    },
+    {
+      "sample_id": "RAW_002074",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_973.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.739,
+      "true_confidence": 0.122
+    },
+    {
+      "sample_id": "RAW_002075",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_974.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8165,
+      "true_confidence": 0.0687
+    },
+    {
+      "sample_id": "RAW_002076",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_975.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7919,
+      "true_confidence": 0.089
+    },
+    {
+      "sample_id": "RAW_002077",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_976.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.8164,
+      "true_confidence": 0.0717
+    },
+    {
+      "sample_id": "RAW_002078",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_977.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.6969,
+      "true_confidence": 0.1533
+    },
+    {
+      "sample_id": "RAW_002079",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_978.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7762,
+      "true_confidence": 0.097
+    },
+    {
+      "sample_id": "RAW_002080",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_979.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7752,
+      "true_confidence": 0.0977
+    },
+    {
+      "sample_id": "RAW_002081",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_980.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7587,
+      "true_confidence": 0.1055
+    },
+    {
+      "sample_id": "RAW_002082",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_981.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7509,
+      "true_confidence": 0.1129
+    },
+    {
+      "sample_id": "RAW_002083",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_982.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.7005,
+      "true_confidence": 0.1479
+    },
+    {
+      "sample_id": "RAW_002084",
+      "participant_id": "P10",
+      "relative_path": "2/P10_2_983.jpg",
+      "true_label": "2",
+      "pred_label": "V",
+      "pred_confidence": 0.691,
+      "true_confidence": 0.1361
     },
     {
       "sample_id": "RAW_002085",
@@ -3133,8 +3448,8 @@
       "relative_path": "2/P10_2_984.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.8805,
-      "true_confidence": 0.0898
+      "pred_confidence": 0.652,
+      "true_confidence": 0.2
     },
     {
       "sample_id": "RAW_002086",
@@ -3142,8 +3457,8 @@
       "relative_path": "2/P10_2_985.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9001,
-      "true_confidence": 0.0432
+      "pred_confidence": 0.652,
+      "true_confidence": 0.1632
     },
     {
       "sample_id": "RAW_002087",
@@ -3151,8 +3466,8 @@
       "relative_path": "2/P10_2_986.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9321,
-      "true_confidence": 0.0261
+      "pred_confidence": 0.7446,
+      "true_confidence": 0.1032
     },
     {
       "sample_id": "RAW_002088",
@@ -3160,8 +3475,8 @@
       "relative_path": "2/P10_2_987.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9417,
-      "true_confidence": 0.0221
+      "pred_confidence": 0.6938,
+      "true_confidence": 0.1314
     },
     {
       "sample_id": "RAW_002089",
@@ -3169,8 +3484,8 @@
       "relative_path": "2/P10_2_988.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.8194,
-      "true_confidence": 0.0868
+      "pred_confidence": 0.6798,
+      "true_confidence": 0.1571
     },
     {
       "sample_id": "RAW_002090",
@@ -3178,8 +3493,8 @@
       "relative_path": "2/P10_2_989.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9208,
-      "true_confidence": 0.051
+      "pred_confidence": 0.6611,
+      "true_confidence": 0.1886
     },
     {
       "sample_id": "RAW_002091",
@@ -3187,8 +3502,8 @@
       "relative_path": "2/P10_2_990.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9958,
-      "true_confidence": 0.0012
+      "pred_confidence": 0.8287,
+      "true_confidence": 0.0625
     },
     {
       "sample_id": "RAW_002092",
@@ -3196,8 +3511,8 @@
       "relative_path": "2/P10_2_991.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9376,
-      "true_confidence": 0.0318
+      "pred_confidence": 0.7544,
+      "true_confidence": 0.11
     },
     {
       "sample_id": "RAW_002093",
@@ -3205,8 +3520,8 @@
       "relative_path": "2/P10_2_992.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.936,
-      "true_confidence": 0.0386
+      "pred_confidence": 0.6596,
+      "true_confidence": 0.1795
     },
     {
       "sample_id": "RAW_002094",
@@ -3214,8 +3529,8 @@
       "relative_path": "2/P10_2_993.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9265,
-      "true_confidence": 0.0396
+      "pred_confidence": 0.7116,
+      "true_confidence": 0.1363
     },
     {
       "sample_id": "RAW_002095",
@@ -3223,8 +3538,8 @@
       "relative_path": "2/P10_2_994.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9228,
-      "true_confidence": 0.0345
+      "pred_confidence": 0.7458,
+      "true_confidence": 0.1077
     },
     {
       "sample_id": "RAW_002096",
@@ -3232,8 +3547,8 @@
       "relative_path": "2/P10_2_995.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9009,
-      "true_confidence": 0.0354
+      "pred_confidence": 0.7525,
+      "true_confidence": 0.1003
     },
     {
       "sample_id": "RAW_002097",
@@ -3241,8 +3556,8 @@
       "relative_path": "2/P10_2_996.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9376,
-      "true_confidence": 0.0201
+      "pred_confidence": 0.751,
+      "true_confidence": 0.0948
     },
     {
       "sample_id": "RAW_002098",
@@ -3250,8 +3565,8 @@
       "relative_path": "2/P10_2_997.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.9348,
-      "true_confidence": 0.0302
+      "pred_confidence": 0.7376,
+      "true_confidence": 0.1106
     },
     {
       "sample_id": "RAW_002099",
@@ -3259,8 +3574,8 @@
       "relative_path": "2/P10_2_998.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.929,
-      "true_confidence": 0.0436
+      "pred_confidence": 0.7028,
+      "true_confidence": 0.1479
     },
     {
       "sample_id": "RAW_002100",
@@ -3268,8 +3583,8 @@
       "relative_path": "2/P10_2_999.jpg",
       "true_label": "2",
       "pred_label": "V",
-      "pred_confidence": 0.7591,
-      "true_confidence": 0.1338
+      "pred_confidence": 0.6689,
+      "true_confidence": 0.1711
     },
     {
       "sample_id": "RAW_006901",
@@ -3277,8 +3592,8 @@
       "relative_path": "6/P9_6_801.jpg",
       "true_label": "6",
       "pred_label": "W",
-      "pred_confidence": 0.678,
-      "true_confidence": 0.322
+      "pred_confidence": 0.8823,
+      "true_confidence": 0.0858
     },
     {
       "sample_id": "RAW_006902",
@@ -3286,323 +3601,8 @@
       "relative_path": "6/P9_6_802.jpg",
       "true_label": "6",
       "pred_label": "W",
-      "pred_confidence": 0.791,
-      "true_confidence": 0.209
-    },
-    {
-      "sample_id": "RAW_006903",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_803.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8213,
-      "true_confidence": 0.1786
-    },
-    {
-      "sample_id": "RAW_006904",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_804.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7514,
-      "true_confidence": 0.2486
-    },
-    {
-      "sample_id": "RAW_006905",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_805.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.7688,
-      "true_confidence": 0.2312
-    },
-    {
-      "sample_id": "RAW_006906",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_806.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.719,
-      "true_confidence": 0.281
-    },
-    {
-      "sample_id": "RAW_006908",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_808.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6132,
-      "true_confidence": 0.3868
-    },
-    {
-      "sample_id": "RAW_006909",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_809.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8082,
-      "true_confidence": 0.1918
-    },
-    {
-      "sample_id": "RAW_006910",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_810.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8008,
-      "true_confidence": 0.1992
-    },
-    {
-      "sample_id": "RAW_006911",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_811.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.699,
-      "true_confidence": 0.301
-    },
-    {
-      "sample_id": "RAW_006912",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_812.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6552,
-      "true_confidence": 0.3447
-    },
-    {
-      "sample_id": "RAW_006913",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_813.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6234,
-      "true_confidence": 0.3766
-    },
-    {
-      "sample_id": "RAW_006915",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_815.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.611,
-      "true_confidence": 0.389
-    },
-    {
-      "sample_id": "RAW_006917",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_817.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.671,
-      "true_confidence": 0.329
-    },
-    {
-      "sample_id": "RAW_006918",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_818.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6389,
-      "true_confidence": 0.3611
-    },
-    {
-      "sample_id": "RAW_006919",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_819.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.595,
-      "true_confidence": 0.405
-    },
-    {
-      "sample_id": "RAW_006920",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_820.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5671,
-      "true_confidence": 0.4329
-    },
-    {
-      "sample_id": "RAW_006923",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_823.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5693,
-      "true_confidence": 0.4306
-    },
-    {
-      "sample_id": "RAW_006924",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_824.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5705,
-      "true_confidence": 0.4294
-    },
-    {
-      "sample_id": "RAW_006925",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_825.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5515,
-      "true_confidence": 0.4485
-    },
-    {
-      "sample_id": "RAW_006926",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_826.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5582,
-      "true_confidence": 0.4418
-    },
-    {
-      "sample_id": "RAW_006932",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_832.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.561,
-      "true_confidence": 0.439
-    },
-    {
-      "sample_id": "RAW_006936",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_836.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5093,
-      "true_confidence": 0.4907
-    },
-    {
-      "sample_id": "RAW_006937",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_837.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6451,
-      "true_confidence": 0.3549
-    },
-    {
-      "sample_id": "RAW_006940",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_840.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6309,
-      "true_confidence": 0.369
-    },
-    {
-      "sample_id": "RAW_006941",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_841.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6247,
-      "true_confidence": 0.3753
-    },
-    {
-      "sample_id": "RAW_006942",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_842.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5447,
-      "true_confidence": 0.4553
-    },
-    {
-      "sample_id": "RAW_006943",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_843.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5704,
-      "true_confidence": 0.4295
-    },
-    {
-      "sample_id": "RAW_006944",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_844.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5702,
-      "true_confidence": 0.4297
-    },
-    {
-      "sample_id": "RAW_006946",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_846.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5788,
-      "true_confidence": 0.4212
-    },
-    {
-      "sample_id": "RAW_006955",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_855.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6033,
-      "true_confidence": 0.3967
-    },
-    {
-      "sample_id": "RAW_006957",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_857.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.6925,
-      "true_confidence": 0.3075
-    },
-    {
-      "sample_id": "RAW_006968",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_868.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8405,
-      "true_confidence": 0.1595
-    },
-    {
-      "sample_id": "RAW_006973",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_873.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5793,
-      "true_confidence": 0.4207
-    },
-    {
-      "sample_id": "RAW_006975",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_875.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5742,
-      "true_confidence": 0.4258
-    },
-    {
-      "sample_id": "RAW_006976",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_876.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.5605,
-      "true_confidence": 0.4395
-    },
-    {
-      "sample_id": "RAW_006977",
-      "participant_id": "P9",
-      "relative_path": "6/P9_6_877.jpg",
-      "true_label": "6",
-      "pred_label": "W",
-      "pred_confidence": 0.8144,
-      "true_confidence": 0.1856
+      "pred_confidence": 0.8867,
+      "true_confidence": 0.0805
     }
   ]
 }
