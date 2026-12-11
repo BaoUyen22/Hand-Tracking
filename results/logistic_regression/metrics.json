@@ -1,0 +1,170 @@
+{
+  "model": "LogisticRegression (StandardScaler + L2 Multinomial)",
+  "role": "Mô hình cơ sở (Baseline) dùng để so sánh với MLP trong báo cáo, không triển khai webcam",
+  "feature_dim": 63,
+  "classes": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "I",
+    "K",
+    "L",
+    "M",
+    "N",
+    "O",
+    "P",
+    "Q",
+    "R",
+    "S",
+    "T",
+    "U",
+    "V",
+    "W",
+    "X",
+    "Y"
+  ],
+  "split": {
+    "train": 19953,
+    "validation": 6735,
+    "test": 6651
+  },
+  "seed": 42,
+  "selection_rule": "Highest validation macro-F1; tie: validation accuracy",
+  "candidates": [
+    {
+      "candidate": 1,
+      "parameters": {
+        "C": 0.1,
+        "max_iter": 2000,
+        "solver": "lbfgs"
+      },
+      "train_seconds": 1.4802,
+      "validation": {
+        "accuracy": 0.854046,
+        "precision_macro": 0.890497,
+        "recall_macro": 0.854779,
+        "f1_macro": 0.850846,
+        "precision_weighted": 0.890565,
+        "recall_weighted": 0.854046,
+        "f1_weighted": 0.85051
+      }
+    },
+    {
+      "candidate": 2,
+      "parameters": {
+        "C": 1.0,
+        "max_iter": 2000,
+        "solver": "lbfgs"
+      },
+      "train_seconds": 1.2953,
+      "validation": {
+        "accuracy": 0.84098,
+        "precision_macro": 0.886988,
+        "recall_macro": 0.841874,
+        "f1_macro": 0.832105,
+        "precision_weighted": 0.887084,
+        "recall_weighted": 0.84098,
+        "f1_weighted": 0.831654
+      }
+    },
+    {
+      "candidate": 3,
+      "parameters": {
+        "C": 10.0,
+        "max_iter": 2000,
+        "solver": "lbfgs"
+      },
+      "train_seconds": 1.2427,
+      "validation": {
+        "accuracy": 0.769117,
+        "precision_macro": 0.805246,
+        "recall_macro": 0.769916,
+        "f1_macro": 0.7562,
+        "precision_weighted": 0.804933,
+        "recall_weighted": 0.769117,
+        "f1_weighted": 0.755529
+      }
+    },
+    {
+      "candidate": 4,
+      "parameters": {
+        "C": 50.0,
+        "max_iter": 2000,
+        "solver": "lbfgs"
+      },
+      "train_seconds": 1.9836,
+      "validation": {
+        "accuracy": 0.755308,
+        "precision_macro": 0.792267,
+        "recall_macro": 0.756201,
+        "f1_macro": 0.7368,
+        "precision_weighted": 0.791794,
+        "recall_weighted": 0.755308,
+        "f1_weighted": 0.735926
+      }
+    }
+  ],
+  "chosen_candidate": 1,
+  "chosen_parameters": {
+    "C": 0.1,
+    "max_iter": 2000,
+    "solver": "lbfgs"
+  },
+  "validation": {
+    "accuracy": 0.854046,
+    "precision_macro": 0.890497,
+    "recall_macro": 0.854779,
+    "f1_macro": 0.850846,
+    "precision_weighted": 0.890565,
+    "recall_weighted": 0.854046,
+    "f1_weighted": 0.85051
+  },
+  "test": {
+    "accuracy": 0.807247,
+    "precision_macro": 0.835518,
+    "recall_macro": 0.806977,
+    "f1_macro": 0.796186,
+    "precision_weighted": 0.834753,
+    "recall_weighted": 0.807247,
+    "f1_weighted": 0.795905
+  },
+  "test_predict_total_seconds": 0.004652,
+  "test_predict_ms_per_sample": 0.000699,
+  "comparison_with_mlp": {
+    "mlp_model_file": "models\\static_gesture_mlp.onnx",
+    "validation": {
+      "logistic_regression_accuracy": 0.854046,
+      "mlp_accuracy": 0.8993,
+      "logistic_regression_f1_macro": 0.850846,
+      "mlp_f1_macro": 0.8883
+    },
+    "test": {
+      "logistic_regression_accuracy": 0.807247,
+      "mlp_accuracy": 0.912,
+      "logistic_regression_f1_macro": 0.796186,
+      "mlp_f1_macro": 0.9018
+    },
+    "selected_for_production": "MLP (static_gesture_mlp.onnx)"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "1.26.4",
+    "scikit_learn": "1.9.1"
+  },
+  "note": "Kết quả dùng để đối chiếu baseline tuyến tính với MLP; hệ thống chính thức giữ nguyên MLP."
+}
