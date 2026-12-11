@@ -4,6 +4,7 @@ import base64
 import json
 import os
 from pathlib import Path
+from typing import Optional
 
 import cv2
 import mediapipe as mp
@@ -91,7 +92,8 @@ hands = mp_hands.Hands(
 
 
 class PredictRequest(BaseModel):
-    image: str
+    image: Optional[str] = None
+    image_path: Optional[str] = None
     mode: str = "all"  # all, digit, letter
 
 
@@ -109,10 +111,26 @@ def health():
 @app.post("/predict")
 def predict_gesture(req: PredictRequest):
     try:
-        encoded_image = req.image.split(",", 1)[-1]
-        image_bytes = base64.b64decode(encoded_image, validate=True)
-        np_arr = np.frombuffer(image_bytes, dtype=np.uint8)
-        frame = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
+        if req.image_path:
+            raw_path = Path(req.image_path)
+            img_path = raw_path if raw_path.is_absolute() else (BASE_DIR / raw_path)
+            if not img_path.is_file():
+                raise HTTPException(
+                    status_code=404,
+                    detail=f"Không tìm thấy file ảnh: {req.image_path}",
+                )
+            np_arr = np.frombuffer(img_path.read_bytes(), dtype=np.uint8)
+            frame = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
+        elif req.image:
+            encoded_image = req.image.split(",", 1)[-1]
+            image_bytes = base64.b64decode(encoded_image, validate=True)
+            np_arr = np.frombuffer(image_bytes, dtype=np.uint8)
+            frame = cv2.imdecode(np_arr, cv2.IMREAD_COLOR)
+        else:
+            raise HTTPException(
+                status_code=400,
+                detail="Cần truyền 'image' (Base64) hoặc 'image_path' (đường dẫn ảnh).",
+            )
 
         if frame is None:
             raise HTTPException(status_code=400, detail="Không thể giải mã ảnh.")

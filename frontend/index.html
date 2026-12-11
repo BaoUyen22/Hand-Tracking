@@ -45,10 +45,12 @@
       overflow: hidden;
     }
 
-    video {
+    video, img#staticImagePreview {
       width: 100%;
       height: 100%;
       object-fit: contain;
+    }
+    video {
       transform: scaleX(-1); /* Chỉ lật camera để thao tác tự nhiên */
     }
 
@@ -59,6 +61,7 @@
       left: 0;
       width: 100%;
       height: 100%;
+      object-fit: contain;
       pointer-events: none;
     }
 
@@ -373,6 +376,7 @@
   <!-- KHUNG VIDEO CHÍNH -->
   <div class="video-viewport">
     <video id="webcam" autoplay playsinline></video>
+    <img id="staticImagePreview" alt="Anh test" style="display:none;" />
     <canvas id="overlayCanvas"></canvas>
 
     <!-- CHIP CHẾ ĐỘ -->
@@ -491,6 +495,15 @@
           <div class="ctrl-btn-badge">C / ESC</div>
           <div class="ctrl-desc">Xoa sach cau</div>
         </div>
+        <input type="file" id="imageFileInput" accept="image/*" style="display:none" />
+        <div class="ctrl-item" onclick="document.getElementById('imageFileInput').click()" style="border-color:rgba(166,213,80,0.45)">
+          <div class="ctrl-btn-badge" style="color:var(--c-accent-light)">NHAP ANH</div>
+          <div class="ctrl-desc" style="font-weight:700">Chon anh tinh de test API</div>
+        </div>
+        <div class="ctrl-item" id="btnBackWebcam" onclick="switchToWebcam()" style="display:none; border-color:rgba(255,190,40,0.5)">
+          <div class="ctrl-btn-badge" style="color:var(--c-amber)">WEBCAM</div>
+          <div class="ctrl-desc" style="font-weight:700">Quay lai che do Webcam</div>
+        </div>
       </div>
     </div>
 
@@ -512,6 +525,9 @@
             ? RENDER_API_URL
             : window.location.origin;
     const video = document.getElementById('webcam');
+    const staticImagePreview = document.getElementById('staticImagePreview');
+    const imageFileInput = document.getElementById('imageFileInput');
+    const btnBackWebcam = document.getElementById('btnBackWebcam');
     const canvas = document.getElementById('overlayCanvas');
     const ctx = canvas.getContext('2d');
 
@@ -544,6 +560,8 @@
     const COOLDOWN_FRAMES = 8;
     let isSpeaking = false;
     let requestInFlight = false; // Không gửi request mới khi request trước chưa xong
+    let isStaticImageMode = false;
+    let lastStaticBase64 = null;
 
     let lastTime = performance.now();
     let frameCount = 0;
@@ -568,7 +586,7 @@
       const offCtx = offscreen.getContext('2d');
 
       setInterval(async () => {
-        if (video.readyState !== 4 || requestInFlight) return;
+        if (isStaticImageMode || video.readyState !== 4 || requestInFlight) return;
         requestInFlight = true;
 
         frameCount++;
@@ -599,6 +617,77 @@
           requestInFlight = false;
         }
       }, 100);
+    }
+
+    // 2B. NHẬP ẢNH TĨNH ĐỂ TEST API (/predict)
+    imageFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        lastStaticBase64 = dataUrl;
+        isStaticImageMode = true;
+
+        video.style.display = 'none';
+        staticImagePreview.style.display = 'block';
+        btnBackWebcam.style.display = 'flex';
+        fpsBadge.innerText = 'ANH TINH';
+
+        staticImagePreview.onload = () => {
+          canvas.width = staticImagePreview.naturalWidth;
+          canvas.height = staticImagePreview.naturalHeight;
+          predictStaticImage(dataUrl);
+        };
+        staticImagePreview.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    });
+
+    async function predictStaticImage(base64Img) {
+      if (requestInFlight) return;
+      requestInFlight = true;
+      statusBadge.innerText = "Dang nhan dien anh...";
+      statusBadge.style.color = "var(--c-amber)";
+      try {
+        const res = await fetch(`${API_BASE_URL}/predict`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image: base64Img, mode: currentMode })
+        });
+        if (!res.ok) {
+          throw new Error(`API trả về HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        processResult(data);
+        if (!data.detected) {
+          statusBadge.innerText = "Khong phat hien ban tay";
+          statusBadge.style.color = "var(--c-red)";
+        }
+      } catch (e) {
+        console.error("Lỗi gọi API nhận diện ảnh tĩnh:", e);
+        statusBadge.innerText = "Loi goi API";
+        statusBadge.style.color = "var(--c-red)";
+      } finally {
+        requestInFlight = false;
+      }
+    }
+
+    function switchToWebcam() {
+      isStaticImageMode = false;
+      lastStaticBase64 = null;
+      staticImagePreview.style.display = 'none';
+      staticImagePreview.src = '';
+      video.style.display = 'block';
+      btnBackWebcam.style.display = 'none';
+      fpsBadge.innerText = '-- FPS';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (video.videoWidth && video.videoHeight) {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+      }
     }
 
     // 3. XỬ LÝ DỮ LIỆU & VẼ KHUNG XUÔI CHIỀU CHỮ
@@ -671,8 +760,10 @@
     function drawCornerBox(bbox, label, pct, ok) {
       const color = ok ? "#a6d550" : "#ffbe28";
       
-      // Đảo ngược trục X: (1 - max) đến (1 - min) để khớp với camera lật gương
-      const x = (1.0 - bbox.x_max) * canvas.width;
+      // Đảo ngược trục X với webcam (do CSS lật gương), giữ nguyên với ảnh tĩnh
+      const x = isStaticImageMode
+        ? bbox.x_min * canvas.width
+        : (1.0 - bbox.x_max) * canvas.width;
       const y = bbox.y_min * canvas.height;
       const w = (bbox.x_max - bbox.x_min) * canvas.width;
       const h = (bbox.y_max - bbox.y_min) * canvas.height;
@@ -733,6 +824,9 @@
       if (mode === 'all') document.getElementById('btnModeAll').classList.add('active');
       if (mode === 'digit') document.getElementById('btnModeDigit').classList.add('active');
       if (mode === 'letter') document.getElementById('btnModeLetter').classList.add('active');
+      if (isStaticImageMode && lastStaticBase64) {
+        predictStaticImage(lastStaticBase64);
+      }
     }
 
     function addSpace() {
