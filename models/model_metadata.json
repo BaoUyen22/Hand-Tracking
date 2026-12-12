@@ -1,7 +1,7 @@
 {
-  "model_version": "static_mlp_v3_handgeom_both_hands",
+  "model_version": "static_mlp_v5_handgeom227_both_hands_ood",
   "model_file": "static_gesture_mlp.onnx",
-  "model_sha256": "3ff79e43482c47079796c0aa23c27f607f0a937df13547a8bf50047b0e8612e1",
+  "model_sha256": "2b5ba25cc48af7c55f5d24aaa00142d5c750d78941bae766e71015c53cd4d4dc",
   "classes_file": "classes.json",
   "classes_sha256": "19cc90ca309f323fe2829993ff426c0d7dc928aa5e0c5ef740421ae0f39640b8",
   "input_name": "landmarks",
@@ -20,7 +20,7 @@
   "feature_version": "hand63_aspect_wrist09_v1",
   "normalization": "aspect_corrected_xy_then_wrist_origin_and_2d_distance_landmarks_0_9",
   "mirror_x_verified": true,
-  "ood_rejection_verified": false,
+  "ood_rejection_verified": true,
   "supported_hands": "both",
   "classes": [
     "0",
