@@ -15,6 +15,8 @@ from pathlib import Path
 import time
 from collections import deque
 import threading
+import tkinter as tk  # [nhận diện] Mở hộp thoại chọn file ảnh ký hiệu từ máy tính
+from tkinter import filedialog  # [nhận diện] Hộp thoại duyệt ảnh JPG/PNG/BMP/WEBP
 import cv2
 import mediapipe as mp
 import numpy as np
@@ -55,6 +57,13 @@ hands = mp_hands.Hands(
     max_num_hands=1,
     min_detection_confidence=0.7,
     min_tracking_confidence=0.5,
+)
+
+# [nhận diện] Bộ MediaPipe riêng cho ảnh tĩnh (static_image_mode=True) giúp phát hiện tay ổn định hơn trên 1 ảnh rời
+static_hands = mp_hands.Hands(  # [nhận diện] Không phụ thuộc tracking khung hình trước như luồng webcam
+    static_image_mode=True,
+    max_num_hands=1,
+    min_detection_confidence=0.5,
 )
 
 SMOOTHING_WINDOW = 5
@@ -99,6 +108,125 @@ def predict_mode(probs, mode="all"):
         idx = int(np.argmax(probs))
         return CLASSES[idx], float(probs[idx])
 
+
+# ================= [nhận diện] NHẬN DIỆN 1 KÝ TỰ TỪ FILE ẢNH TĨNH =================
+def read_image_unicode(image_path):  # [nhận diện] Đọc ảnh an toàn với đường dẫn tiếng Việt/Unicode trên Windows
+    """Đọc ảnh BGR bằng OpenCV, hỗ trợ đường dẫn có dấu tiếng Việt."""
+    try:
+        raw_bytes = np.fromfile(str(image_path), dtype=np.uint8)
+        if raw_bytes.size == 0:
+            return None
+        return cv2.imdecode(raw_bytes, cv2.IMREAD_COLOR)
+    except (OSError, ValueError, cv2.error):
+        return None
+
+
+def choose_image_file():  # [nhận diện] Mở hộp thoại Windows cho người dùng chọn 1 ảnh ký hiệu ngôn ngữ
+    """Mở cửa sổ chọn file ảnh; trả về đường dẫn hoặc chuỗi rỗng nếu người dùng hủy."""
+    root = tk.Tk()
+    root.withdraw()
+    root.attributes("-topmost", True)
+    try:
+        selected = filedialog.askopenfilename(
+            title="Chon anh ky hieu ngon ngu de nhan dien",
+            filetypes=[
+                ("Hinh anh", "*.jpg *.jpeg *.png *.bmp *.webp"),
+                ("Tat ca tep", "*.*"),
+            ],
+        )
+    finally:
+        root.update()
+        root.destroy()
+    return selected or ""
+
+
+def recognize_image_file(image_path, mode="all"):  # [nhận diện] Pipeline nhận diện 1 ảnh tĩnh -> trả về 1 ký tự xác suất cao nhất kèm % độ tin cậy
+    """Chạy MediaPipe (static) + chuẩn hóa 63D + ONNX trên 1 ảnh tĩnh.
+
+    Luôn trả về ký tự xác suất cao nhất (theo chế độ hiện tại) kèm % độ tin cậy nếu phát hiện được bàn tay.
+    """
+    path = Path(image_path)
+    img = read_image_unicode(path)
+    if img is None:
+        return {
+            "ok": False,
+            "detected": False,
+            "error": "Khong doc duoc tep anh",
+            "image_name": path.name,
+            "base_frame": np.full((540, 960, 3), C_VIDEO_BG, dtype=np.uint8),
+            "raw_probs": None,
+            "bbox": None,
+            "label": "Waiting...",
+            "conf": 0.0,
+        }
+
+    h, w = img.shape[:2]
+    annotated = img.copy()
+    rgb_img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+    results = static_hands.process(rgb_img)
+
+    if not results.multi_hand_landmarks:
+        return {
+            "ok": True,
+            "detected": False,
+            "error": "Khong phat hien ban tay trong anh",
+            "image_name": path.name,
+            "base_frame": annotated,
+            "raw_probs": None,
+            "bbox": None,
+            "label": "Waiting...",
+            "conf": 0.0,
+        }
+
+    hand_landmarks = results.multi_hand_landmarks[0]
+    mp_drawing.draw_landmarks(
+        annotated,
+        hand_landmarks,
+        mp_hands.HAND_CONNECTIONS,
+        mp_drawing_styles.get_default_hand_landmarks_style(),
+        mp_drawing_styles.get_default_hand_connections_style(),
+    )
+
+    try:  # [nhận diện] Bắt lỗi chuẩn hóa/suy luận (vd bàn tay quá nhỏ scale ~ 0) để không làm văng ứng dụng
+        feat = landmarks_to_features([hand_landmarks], image_width=w, image_height=h)
+        feat = np.expand_dims(feat, axis=0)
+        raw_probs = session.run([OUTPUT_NAME], {INPUT_NAME: feat})[0][0]  # [nhận diện] Suy luận ONNX trả về 34 xác suất
+        label, conf = predict_mode(raw_probs, mode)  # [nhận diện] Luôn lấy đúng 1 ký tự có xác suất cao nhất theo chế độ hiện tại
+    except Exception as exc:  # [nhận diện] Trả về thông báo lỗi thân thiện nếu không trích xuất được vector 63D hợp lệ
+        return {
+            "ok": True,
+            "detected": False,
+            "error": f"Loi xu ly ban tay: {exc}",
+            "image_name": path.name,
+            "base_frame": annotated,
+            "raw_probs": None,
+            "bbox": None,
+            "label": "Waiting...",
+            "conf": 0.0,
+        }
+
+    x_coords = [int(lm.x * w) for lm in hand_landmarks.landmark]
+    y_coords = [int(lm.y * h) for lm in hand_landmarks.landmark]
+    pad = max(16, min(w, h) // 30)
+    bbox = (
+        max(0, min(x_coords) - pad),
+        max(0, min(y_coords) - pad),
+        min(w, max(x_coords) + pad),
+        min(h, max(y_coords) + pad),
+    )
+
+    return {
+        "ok": True,
+        "detected": True,
+        "error": "",
+        "image_name": path.name,
+        "base_frame": annotated,  # [nhận diện] Lưu ảnh đã vẽ khung xương để đổi chế độ 1/2/3 không cần đọc lại ảnh
+        "raw_probs": raw_probs,  # [nhận diện] Lưu vector xác suất 34 lớp để cập nhật ngay khi đổi chế độ ALL/SO/CHU
+        "bbox": bbox,
+        "label": label,
+        "conf": conf,
+    }
+
 # ================= GIAO DIỆN (CHỈ PHẦN HIỂN THỊ) =================
 # Toàn bộ giao diện được vẽ lại theo kích thước cửa sổ thực tế ở mỗi khung hình,
 # nên có thể kéo to/nhỏ, phóng to toàn màn hình mà chữ không bị cắt hoặc đè nhau.
@@ -136,6 +264,8 @@ MODE_CHIPS = [
 ]
 CONTROLS = [
     ("hold", "GIU TAY", "Giu yen ~0.5s de go chu"),
+    (ord("o"), "O / MO ANH", "Chon anh nhan dien 1 ky tu"),  # [nhận diện] Nút mở hộp thoại chọn ảnh ký hiệu từ máy
+    (ord("c"), "C / CAMERA", "Quay lai che do webcam"),  # [nhận diện] Nút thoát chế độ ảnh tĩnh để về lại camera
     (KEY_SPACE, "SPACE", "Them dau cach"),
     (KEY_BACKSPACE, "BACKSPACE", "Xoa 1 ky tu cuoi"),
     (KEY_ENTER, "ENTER", "Doc to ca cau"),
@@ -297,7 +427,7 @@ def sec_header(img, x, y, w, s, st, ui):
     draw_text(img, "SL", x + logo / 2, ly + logo / 2, 0.55 * s, C_TEXT, True,
               align="center", valign="middle")
 
-    fps_txt = f"{int(st['fps'])} FPS"
+    fps_txt = "ANH TINH" if st.get("image_mode") else f"{int(st['fps'])} FPS"  # [nhận diện] Hiển thị nhãn ANH TINH thay cho FPS khi đang xem ảnh tĩnh
     fs = 0.4 * s
     tw, _ = measure(fps_txt, fs, True)
     bw, bh = tw + 18 * s, 24 * s
@@ -334,7 +464,14 @@ def sec_result(img, x, y, w, s, st, ui):
     draw_text(img, "Do tin cay", rx, cy + 30 * s, 0.4 * s, C_MUTED, max_w=rw - pw - 8 * s)
     ok = conf >= thr
     progress_bar(img, rx, cy + 42 * s, rw, 8 * s, conf, C_ACCENT_LIGHT if ok else C_AMBER)
-    if waiting:
+    if st.get("image_mode"):  # [nhận diện] Hiển thị trạng thái riêng cho chế độ nhận diện từ 1 ảnh tĩnh
+        rem = st.get("image_remaining", 0.0)  # [nhận diện] Số giây còn lại trước khi tự động quay lại camera
+        if waiting:
+            status, color = st.get("image_error") or "Khong thay ban tay", C_AMBER
+        else:
+            status = f"Da ghep vao cau (camera: {rem:.1f}s)"  # [nhận diện] Thông báo đã tự ghép ký tự lên thanh câu và đếm ngược 3s
+            color = C_ACCENT_LIGHT if ok else C_AMBER
+    elif waiting:
         status, color = "Dang cho ban tay...", C_DIM
     elif ok:
         status, color = "Dat nguong - dang go chu", C_ACCENT_LIGHT
@@ -480,14 +617,16 @@ def draw_hand_box(frame, x_min, y_min, x_max, y_max, label, conf, threshold):
 
 
 def draw_live_chip(img, dx, dy, vs, st):
-    text = st["mode_text"][st["mode"]]
+    is_img = st.get("image_mode", False)  # [nhận diện] Đổi chip góc trái sang chế độ ANH TINH khi đang nhận diện ảnh
+    text = f"ANH TINH  |  {st['mode_text'][st['mode']]}" if is_img else st["mode_text"][st["mode"]]  # [nhận diện] Ghi rõ đang ở chế độ ảnh tĩnh
     fs = 0.38 * vs
     tw, _ = measure(text, fs, True)
     h = 26 * vs
     x, y = dx + 14 * vs, dy + 14 * vs
     w = tw + 40 * vs
     glass_rect(img, (x, y), (x + w, y + h), C_BG, 0.78, h / 2)
-    cv2.circle(img, (I(x + 13 * vs), I(y + h / 2)), max(2, I(4 * vs)), (80, 80, 255), -1, cv2.LINE_AA)
+    dot_color = C_ACCENT_LIGHT if is_img else (80, 80, 255)  # [nhận diện] Chấm xanh cho ảnh tĩnh, chấm đỏ cho webcam live
+    cv2.circle(img, (I(x + 13 * vs), I(y + h / 2)), max(2, I(4 * vs)), dot_color, -1, cv2.LINE_AA)
     draw_text(img, text, x + 24 * vs, y + h / 2, fs, C_TEXT, True, valign="middle")
     return w
 
@@ -504,7 +643,22 @@ def draw_hold_bar(img, rect, vs, st):
 
     px, inner = x + 16 * vs, bw - 32 * vs
     t_y, s_y = y + 25 * vs, y + 49 * vs
-    if st["cooldown"] > 0:
+    if st.get("image_mode"):  # [nhận diện] Thanh thông báo kết quả nhận diện ảnh tĩnh và đếm ngược 3s về camera
+        fname = st.get("image_name", "")
+        rem = st.get("image_remaining", 0.0)  # [nhận diện] Thời gian hiển thị ảnh còn lại (tối đa 3.0s)
+        rem_txt = f"{rem:.1f}s"
+        rw_t = draw_text(img, rem_txt, x + bw - 16 * vs, t_y, 0.46 * vs, C_AMBER, True, align="right")  # [nhận diện] Hiển thị đếm ngược góc phải
+        if st["hand_visible"]:
+            title = f"DA GHEP TU ANH:  {st['label']}  ({st['conf'] * 100:.1f}%)"  # [nhận diện] Xác nhận đã xuất ký tự lên thanh câu
+            draw_text(img, title, px, t_y, 0.5 * vs, C_ACCENT_LIGHT, True, max_w=inner - rw_t - 10 * vs)
+            sub = f"{fname}  |  Tu dong ve camera sau {rem:.1f}s (C: ve ngay)"  # [nhận diện] Thông báo tự tắt ảnh sau 3 giây
+            draw_text(img, sub, px, s_y, 0.37 * vs, C_MUTED, max_w=inner)
+        else:
+            err = st.get("image_error") or "KHONG PHAT HIEN BAN TAY"
+            draw_text(img, err.upper(), px, t_y, 0.48 * vs, C_AMBER, True, max_w=inner - rw_t - 10 * vs)
+            sub = f"{fname}  |  Tu dong ve camera sau {rem:.1f}s"
+            draw_text(img, sub, px, s_y, 0.37 * vs, C_MUTED, max_w=inner)
+    elif st["cooldown"] > 0:
         draw_text(img, "DA GO THANH CONG!", px, t_y, 0.5 * vs, C_ACCENT_LIGHT, True, max_w=inner * 0.62)
         progress_bar(img, x + bw - 16 * vs - inner * 0.3, y + 17 * vs, inner * 0.3, 8 * vs, 1.0, C_ACCENT_LIGHT)
         draw_text(img, "Doi chut roi lam ky hieu tiep theo", px, s_y, 0.4 * vs, C_MUTED, max_w=inner)
@@ -624,12 +778,12 @@ def render(frame, win_size, st, ui):
     ui.end()
     return canvas
 
-# ================= CHƯƠNG TRÌNH WEBCAM =================
+# ================= CHƯƠNG TRÌNH WEBCAM & NHẬN DIỆN ẢNH =================
 def main():
     cap = cv2.VideoCapture(0)
-    if not cap.isOpened():
-        print("LỖI: Không thể mở Webcam!")
-        return
+    has_webcam = cap.isOpened()  # [nhận diện] Cho phép vẫn dùng chức năng nhận diện ảnh kể cả khi máy không có webcam
+    if not has_webcam:
+        print("CẢNH BÁO: Không thể mở Webcam — bạn vẫn có thể nhấn phím [O] hoặc nút [MO ANH] để nhận diện ảnh!")  # [nhận diện] Không thoát ngay khi thiếu webcam
 
     current_mode = "all"
     mode_text = {"all": "34 Ky tu (ALL)", "digit": "So (0-9)", "letter": "Chu (A-Y)"}
@@ -644,6 +798,12 @@ def main():
     cooldown_counter = 0
     COOLDOWN_FRAMES = 20       # Nghỉ ~0.6 giây sau khi gõ
 
+    image_result = None  # [nhận diện] Lưu kết quả khi đang ở chế độ xem & nhận diện 1 ảnh tĩnh (None = đang dùng webcam)
+    IMAGE_DISPLAY_SECONDS = 1.0  # [nhận diện] Thời gian hiển thị ảnh trước khi tự động tắt và quay về chế độ camera
+    image_until = 0.0  # [nhận diện] Mốc thời gian perf_counter() kết thúc hiển thị ảnh (sau 3 giây)
+    image_appended = False  # [nhận diện] Đánh dấu đã tự nối ký tự của ảnh hiện tại vào thanh câu đã ghép
+    no_cam_frame = np.full((540, 960, 3), C_VIDEO_BG, dtype=np.uint8)  # [nhận diện] Khung nền tạm khi chưa mở ảnh và không có webcam
+
     # Chỉ dùng cho giao diện: cửa sổ co giãn, chuột, hiệu ứng sáng nút
     ui = UIState()
     cv2.namedWindow(WIN_NAME, cv2.WINDOW_NORMAL)
@@ -654,6 +814,8 @@ def main():
 
     print("\n================ HƯỚNG DẪN ĐIỀU KHIỂN ================")
     print(" [GIỮ TAY ~0.5s] : Gõ chữ nối tiếp vào câu")
+    print(" [O / MO ANH]    : Chọn 1 ảnh ký hiệu -> tự xuất ký tự lên câu, tự về camera sau 3s")  # [nhận diện] Hướng dẫn phím mở ảnh
+    print(" [C / CAMERA]    : Quay lại chế độ webcam ngay (không cần đợi hết 3s)")  # [nhận diện] Hướng dẫn phím quay về camera
     print(" [SPACE]         : Thêm dấu cách (khoảng trắng)")
     print(" [BACKSPACE]     : XÓA 1 CHỮ VỪA GÕ (DUY NHẤT CÁCH NÀY MỚI XÓA)")
     print(" [ENTER]         : Đọc to toàn bộ câu vừa ghép")
@@ -663,80 +825,127 @@ def main():
     print("=======================================================\n")
 
     while True:
-        ret, frame = cap.read()
-        if not ret:
-            break
-
-        frame = cv2.flip(frame, 1)
-        h, w, _ = frame.shape
-
-        rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-        results = hands.process(rgb_frame)
-
         label_display = "Waiting..."
         conf_display = 0.0
+        hand_visible = False
         prev_sentence_len = len(sentence)
 
-        if results.multi_hand_landmarks:
-            for hand_landmarks in results.multi_hand_landmarks:
-                mp_drawing.draw_landmarks(
-                    frame,
-                    hand_landmarks,
-                    mp_hands.HAND_CONNECTIONS,
-                    mp_drawing_styles.get_default_hand_landmarks_style(),
-                    mp_drawing_styles.get_default_hand_connections_style(),
-                )
-
-                try:
-                    feat = landmarks_to_features([hand_landmarks], image_width=w, image_height=h)
-                    feat = np.expand_dims(feat, axis=0)
-
-                    raw_probs = session.run([OUTPUT_NAME], {INPUT_NAME: feat})[0][0]
-                    prob_buffer.append(raw_probs)
-
-                    smoothed_probs = np.mean(prob_buffer, axis=0)
-                    label_display, conf_display = predict_mode(smoothed_probs, current_mode)
-
-                    # LOGIC NỐI TỪ VÀO CÂU
-                    if cooldown_counter > 0:
-                        cooldown_counter -= 1
-                        hold_counter = 0
-                    else:
-                        if conf_display >= CONFIDENCE_THRESHOLD:
-                            if label_display == candidate_char:
-                                hold_counter += 1
-                                if hold_counter >= REQUIRED_FRAMES:
-                                    sentence += candidate_char  # NỐI THÊM VÀO CÂU HIỆN CÓ
-                                    print(f"-> Đã gõ thêm: '{candidate_char}' ===> Câu hiện tại: '{sentence}'")
-                                    hold_counter = 0
-                                    cooldown_counter = COOLDOWN_FRAMES
-                            else:
-                                candidate_char = label_display
-                                hold_counter = 1
-                        else:
-                            if hold_counter > 0:
-                                hold_counter -= 1
-
-                    # Bounding Box
-                    x_coords = [int(lm.x * w) for lm in hand_landmarks.landmark]
-                    y_coords = [int(lm.y * h) for lm in hand_landmarks.landmark]
-                    x_min, x_max = max(0, min(x_coords) - 20), min(w, max(x_coords) + 20)
-                    y_min, y_max = max(0, min(y_coords) - 20), min(h, max(y_coords) + 20)
-
-                    draw_hand_box(frame, x_min, y_min, x_max, y_max,
-                                  label_display, conf_display, CONFIDENCE_THRESHOLD)
-
-                except Exception:
-                    pass
-        else:
+        if image_result is not None and time.perf_counter() >= image_until:  # [nhận diện] Hết 3 giây -> tự động tắt ảnh và trở về chế độ camera
+            image_result = None
+            image_until = 0.0
+            image_appended = False
             prob_buffer.clear()
             candidate_char = ""
-            if hold_counter > 0:
-                hold_counter -= 1
+            hold_counter = 0
+            cooldown_counter = COOLDOWN_FRAMES  # [nhận diện] Nghỉ ngắn khi vừa về camera để tránh gõ dính thêm ký tự ngay lập tức
+            print("-> [NHẬN DIỆN ẢNH] Hết 3 giây — tự động trở về chế độ Camera.")
+
+        image_remaining = max(0.0, image_until - time.perf_counter()) if image_result is not None else 0.0  # [nhận diện] Đếm ngược thời gian còn lại hiển thị ảnh
+
+        if image_result is not None:  # [nhận diện] Nhánh hiển thị & nhận diện từ 1 ảnh tĩnh đã chọn
+            frame = image_result["base_frame"].copy()
+            hand_visible = image_result["detected"]
+            if image_result["detected"] and image_result["raw_probs"] is not None:
+                label_display = image_result["label"]
+                conf_display = image_result["conf"]
+                x_min, y_min, x_max, y_max = image_result["bbox"]
+                draw_hand_box(
+                    frame,
+                    x_min,
+                    y_min,
+                    x_max,
+                    y_max,
+                    label_display,
+                    conf_display,
+                    CONFIDENCE_THRESHOLD,
+                )
+        elif has_webcam:
+            ret, frame = cap.read()
+            if not ret:
+                break
+
+            frame = cv2.flip(frame, 1)
+            h, w, _ = frame.shape
+
+            rgb_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+            results = hands.process(rgb_frame)
+            hand_visible = bool(results.multi_hand_landmarks)
+
+            if results.multi_hand_landmarks:
+                for hand_landmarks in results.multi_hand_landmarks:
+                    mp_drawing.draw_landmarks(
+                        frame,
+                        hand_landmarks,
+                        mp_hands.HAND_CONNECTIONS,
+                        mp_drawing_styles.get_default_hand_landmarks_style(),
+                        mp_drawing_styles.get_default_hand_connections_style(),
+                    )
+
+                    try:
+                        feat = landmarks_to_features([hand_landmarks], image_width=w, image_height=h)
+                        feat = np.expand_dims(feat, axis=0)
+
+                        raw_probs = session.run([OUTPUT_NAME], {INPUT_NAME: feat})[0][0]
+                        prob_buffer.append(raw_probs)
+
+                        smoothed_probs = np.mean(prob_buffer, axis=0)
+                        label_display, conf_display = predict_mode(smoothed_probs, current_mode)
+
+                        # LOGIC NỐI TỪ VÀO CÂU
+                        if cooldown_counter > 0:
+                            cooldown_counter -= 1
+                            hold_counter = 0
+                        else:
+                            if conf_display >= CONFIDENCE_THRESHOLD:
+                                if label_display == candidate_char:
+                                    hold_counter += 1
+                                    if hold_counter >= REQUIRED_FRAMES:
+                                        sentence += candidate_char  # NỐI THÊM VÀO CÂU HIỆN CÓ
+                                        print(f"-> Đã gõ thêm: '{candidate_char}' ===> Câu hiện tại: '{sentence}'")
+                                        hold_counter = 0
+                                        cooldown_counter = COOLDOWN_FRAMES
+                                else:
+                                    candidate_char = label_display
+                                    hold_counter = 1
+                            else:
+                                if hold_counter > 0:
+                                    hold_counter -= 1
+
+                        # Bounding Box
+                        x_coords = [int(lm.x * w) for lm in hand_landmarks.landmark]
+                        y_coords = [int(lm.y * h) for lm in hand_landmarks.landmark]
+                        x_min, x_max = max(0, min(x_coords) - 20), min(w, max(x_coords) + 20)
+                        y_min, y_max = max(0, min(y_coords) - 20), min(h, max(y_coords) + 20)
+
+                        draw_hand_box(frame, x_min, y_min, x_max, y_max,
+                                      label_display, conf_display, CONFIDENCE_THRESHOLD)
+
+                    except Exception:
+                        pass
+            else:
+                prob_buffer.clear()
+                candidate_char = ""
+                if hold_counter > 0:
+                    hold_counter -= 1
+        else:  # [nhận diện] Chế độ chờ chọn ảnh khi máy không có webcam
+            frame = no_cam_frame.copy()
+            draw_text(
+                frame,
+                "KHONG CO WEBCAM - NHAN [O] HOAC NUT [MO ANH] DE NHAN DIEN ANH",
+                480,
+                270,
+                0.65,
+                C_MUTED,
+                True,
+                max_w=880,
+                align="center",
+                valign="middle",
+            )
 
         # FPS
-        curr_time = time.time()
-        fps = 1 / (curr_time - prev_time) if prev_time != 0 else 0
+        curr_time = time.perf_counter()  # [nhận diện] Dùng perf_counter() có độ phân giải cao, tránh trùng mốc trên Windows
+        dt = curr_time - prev_time  # [nhận diện] Tính khoảng thời gian giữa 2 khung hình trước khi chia
+        fps = (1.0 / dt) if (prev_time != 0 and dt > 1e-6) else 0.0  # [nhận diện] Chặn ZeroDivisionError khi vẽ lại ảnh tĩnh quá nhanh
         prev_time = curr_time
 
         # Hiệu ứng sáng dòng "GIU TAY" khi vừa gõ thêm 1 chữ
@@ -760,18 +969,23 @@ def main():
             "hold": hold_counter,
             "required": REQUIRED_FRAMES,
             "cooldown": cooldown_counter,
-            "hand_visible": bool(results.multi_hand_landmarks),
+            "hand_visible": hand_visible,
+            "image_mode": image_result is not None,  # [nhận diện] Báo giao diện đang ở chế độ nhận diện ảnh tĩnh
+            "image_name": image_result["image_name"] if image_result is not None else "",  # [nhận diện] Tên tệp ảnh đang hiển thị
+            "image_error": image_result["error"] if image_result is not None else "",  # [nhận diện] Thông báo nếu không đọc được ảnh / không thấy tay
+            "image_remaining": image_remaining,  # [nhận diện] Số giây đếm ngược trước khi tắt ảnh về camera
         }
         canvas = render(frame, get_window_size(), ui_state, ui)
         cv2.imshow(WIN_NAME, canvas)
 
         # BẮT PHÍM ĐIỀU KHIỂN (ĐÃ FIX: TUYỆT ĐỐI KHÔNG CÓ LỆNH NÀO TỰ XÓA)
-        key = cv2.waitKey(1) & 0xFF
+        wait_ms = 30 if (image_result is not None or not has_webcam) else 1  # [nhận diện] Nghỉ 30ms (~33 FPS) khi xem ảnh tĩnh để giảm tải CPU
+        key = cv2.waitKey(wait_ms) & 0xFF
         clicked = ui.pop_click()
         if key == 255 and clicked is not None:
             key = clicked   # Nhấn nút trên màn hình = bấm phím tương ứng
         if key != 255:
-            flash_code, flash_until = key, time.time() + 0.25
+            flash_code, flash_until = key, time.perf_counter() + 0.25  # [nhận diện] Đồng bộ đồng hồ perf_counter() với curr_time
 
         # Đóng cửa sổ bằng nút X cũng được coi như thoát
         try:
@@ -780,14 +994,50 @@ def main():
         except cv2.error:
             break
 
-        if key in (ord("q"), 27):
+        if key in (ord("q"), ord("Q"), 27):
             break
+        elif key in (ord("o"), ord("O")):  # [nhận diện] Mở hộp thoại chọn 1 ảnh ký hiệu, tự nối ký tự vào câu và hiển thị 3 giây rồi về camera
+            selected_path = choose_image_file()
+            if selected_path:
+                image_result = recognize_image_file(selected_path, current_mode)
+                image_until = time.perf_counter() + IMAGE_DISPLAY_SECONDS  # [nhận diện] Bắt đầu đếm ngược 3 giây hiển thị ảnh
+                image_appended = False
+                prob_buffer.clear()
+                candidate_char = ""
+                hold_counter = 0
+                if image_result["detected"]:
+                    sentence += image_result["label"]  # [nhận diện] Tự động xuất ký tự nhận diện lên thanh CAU DA GHEP
+                    image_appended = True
+                    cooldown_counter = COOLDOWN_FRAMES  # [nhận diện] Tránh nhận đúp ngay khi quay lại camera
+                    print(
+                        f"-> [NHẬN DIỆN ẢNH] '{image_result['image_name']}' "
+                        f"===> Ký tự: '{image_result['label']}' ({image_result['conf'] * 100:.1f}%) "
+                        f"===> Câu hiện tại: '{sentence}' (tự về camera sau {IMAGE_DISPLAY_SECONDS:.0f}s)"
+                    )
+                else:
+                    print(
+                        f"-> [NHẬN DIỆN ẢNH] '{image_result['image_name']}' ===> {image_result['error']} "
+                        f"(tự về camera sau {IMAGE_DISPLAY_SECONDS:.0f}s)"
+                    )
+        elif key in (ord("c"), ord("C")):  # [nhận diện] Thoát chế độ ảnh tĩnh sớm để quay lại webcam trực tiếp
+            if has_webcam:
+                image_result = None
+                image_until = 0.0
+                image_appended = False
+                prob_buffer.clear()
+                candidate_char = ""
+                hold_counter = 0
+                print("-> [CHẾ ĐỘ] Đã quay lại Webcam trực tiếp")
+            else:
+                print("-> [CHẾ ĐỘ] Máy hiện không có Webcam; hãy nhấn [O] để chọn ảnh khác.")
         elif key == 32:  # PHÍM SPACE: Thêm khoảng trắng
             sentence += " "
+            image_appended = False  # [nhận diện] Đã thêm khoảng trắng nên không ghi đè ký tự trước khi đổi mode
             print(f"-> [Thêm khoảng cách] ===> Câu: '{sentence}'")
         elif key == 8:   # PHÍM BACKSPACE: DUY NHẤT PHÍM NÀY MỚI ĐƯỢC XÓA
             if len(sentence) > 0:
                 sentence = sentence[:-1]
+                image_appended = False  # [nhận diện] Người dùng đã tự xóa ký tự cuối
                 print(f"-> [Xóa 1 ký tự] ===> Câu còn lại: '{sentence}'")
         elif key == 13:  # PHÍM ENTER: Đọc to toàn bộ câu vừa ghép
             if sentence.strip() and not is_speaking:
@@ -795,17 +1045,24 @@ def main():
                 print(f"[LOA PHÁT TOÀN BỘ CÂU]: '{sentence}'")
                 print(f"==================================================")
                 speak_async(sentence)
-        elif key == ord("1"):
-            current_mode = "all"
+        elif key in (ord("1"), ord("2"), ord("3")):
+            current_mode = {"1": "all", "2": "digit", "3": "letter"}[chr(key)]
             prob_buffer.clear()
-        elif key == ord("2"):
-            current_mode = "digit"
-            prob_buffer.clear()
-        elif key == ord("3"):
-            current_mode = "letter"
-            prob_buffer.clear()
+            if image_result is not None and image_result["detected"] and image_result["raw_probs"] is not None:  # [nhận diện] Cập nhật ngay ký tự trên ảnh đang mở (và trên thanh câu) khi đổi chế độ 1/2/3
+                new_label, new_conf = predict_mode(image_result["raw_probs"], current_mode)
+                image_result["label"] = new_label
+                image_result["conf"] = new_conf
+                if image_appended and len(sentence) > 0:  # [nhận diện] Đồng bộ lại ký tự vừa thêm vào thanh câu theo chế độ mới
+                    sentence = sentence[:-1] + new_label
+                print(
+                    f"-> [NHẬN DIỆN ẢNH | {mode_text[current_mode]}] '{image_result['image_name']}' "
+                    f"===> Ký tự: '{new_label}' ({new_conf * 100:.1f}%) ===> Câu hiện tại: '{sentence}'"
+                )
 
-    cap.release()
+    if has_webcam:  # [nhận diện] Chỉ giải phóng camera nếu đã mở thành công
+        cap.release()
+    hands.close()  # [nhận diện] Đóng sạch bộ phát hiện MediaPipe webcam
+    static_hands.close()  # [nhận diện] Đóng sạch bộ phát hiện MediaPipe ảnh tĩnh
     cv2.destroyAllWindows()
 
 if __name__ == "__main__":
